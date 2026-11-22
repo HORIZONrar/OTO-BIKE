@@ -38,3 +38,7 @@ Semua motor berasal dari CSV. Ilustrasi adalah dekorasi, bukan foto unit. Tidak 
 
 Tahap ini menyediakan pencarian, filter, urutan, pagination, simpan, dan perbandingan data sederhana. SAW dan prediksi belum diaktifkan. Implementasi lama menebak encoding/urutan fitur dan menambahkan rentang ±15% tanpa validasi; perilaku tersebut tidak dipakai. Tahap berikutnya memerlukan konfirmasi fitur, preprocessing, versi scikit-learn saat pelatihan, serta kriteria dan bobot SAW.
 
+
+## SPK-DATAMINING_KELOMPOK10
+
+[Notebook Data Mining dan SPK Kelompok 10](DATA_MINING_%26_SPK_KELOMPOK_10.ipynb)
