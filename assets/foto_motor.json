@@ -1,0 +1,2145 @@
+{
+  "models": {
+    "activa 3g": {
+      "photo": "motor/5e7144149b4272ab",
+      "level": "model",
+      "reference_url": "https://www.bikewale.com/honda-bikes/activa-3g/images/"
+    },
+    "activa 4g": {
+      "photo": "motor/5673cbb350857099",
+      "level": "series",
+      "reference_url": "https://www.bikewale.com/honda-bikes/activa-4g/images/"
+    },
+    "aprilia sr 125": {
+      "photo": "motor/eabd47d326b7fa73",
+      "level": "series",
+      "reference_url": "https://www.bikewale.com/aprilia-bikes/sr-125/"
+    },
+    "bajaj avenger 150": {
+      "photo": "motor/3de266fe77a8bd05",
+      "level": "series"
+    },
+    "bajaj avenger 150 street": {
+      "photo": "motor/3de266fe77a8bd05",
+      "level": "model"
+    },
+    "bajaj avenger 220": {
+      "photo": "motor/d47e57a9986ddde6",
+      "level": "model"
+    },
+    "bajaj avenger 220 dtsi": {
+      "photo": "motor/1e5f88f5460093a7",
+      "level": "model"
+    },
+    "bajaj avenger [2015]": {
+      "photo": "motor/1e5f88f5460093a7",
+      "level": "series"
+    },
+    "bajaj avenger cruise 220": {
+      "photo": "motor/d47e57a9986ddde6",
+      "level": "series",
+      "reference_url": "https://www.bikewale.com/bajaj-bikes/avenger-cruise-220/"
+    },
+    "bajaj avenger street 150 [2018]": {
+      "photo": "motor/3de266fe77a8bd05",
+      "level": "model"
+    },
+    "bajaj avenger street 160": {
+      "photo": "motor/d22bf80c260b0733",
+      "level": "series",
+      "reference_url": "https://www.bikewale.com/bajaj-bikes/avenger-street-160/images/"
+    },
+    "bajaj avenger street 220": {
+      "photo": "motor/d47e57a9986ddde6",
+      "level": "series",
+      "reference_url": "https://www.bikewale.com/bajaj-bikes/avenger-street-220/"
+    },
+    "bajaj boxer": {
+      "photo": "motor/3b9a0a0e7c0ccfc3",
+      "level": "series",
+      "reference_url": "https://www.bikewale.com/bajaj-bikes/boxer/images/"
+    },
+    "bajaj ct 100": {
+      "photo": "motor/26ba735c18065183",
+      "level": "model",
+      "reference_url": "https://www.bikewale.com/bajaj-bikes/ct-100/images/"
+    },
+    "bajaj ct 110": {
+      "photo": "motor/a0a66d8aa7b14704",
+      "level": "model",
+      "reference_url": "https://www.bikewale.com/bajaj-bikes/ct-110/"
+    },
+    "bajaj discover 100": {
+      "photo": "motor/3ee43cb3001f09ab",
+      "level": "series"
+    },
+    "bajaj discover 100 m": {
+      "photo": "motor/3ee43cb3001f09ab",
+      "level": "series",
+      "reference_url": "https://www.bikewale.com/bajaj-bikes/discover-100-m/images/"
+    },
+    "bajaj discover 100 t": {
+      "photo": "motor/3ee43cb3001f09ab",
+      "level": "series"
+    },
+    "bajaj discover 110": {
+      "photo": "motor/3ee43cb3001f09ab",
+      "level": "series",
+      "reference_url": "https://www.bikewale.com/bajaj-bikes/discover-110/images/"
+    },
+    "bajaj discover 125": {
+      "photo": "motor/3ee43cb3001f09ab",
+      "level": "series",
+      "reference_url": "https://www.bikewale.com/bajaj-bikes/discover-125/images/"
+    },
+    "bajaj discover 125 m": {
+      "photo": "motor/3ee43cb3001f09ab",
+      "level": "series"
+    },
+    "bajaj discover 125 st": {
+      "photo": "motor/3ee43cb3001f09ab",
+      "level": "series"
+    },
+    "bajaj discover 135": {
+      "photo": "motor/3ee43cb3001f09ab",
+      "level": "series"
+    },
+    "bajaj discover 150": {
+      "photo": "motor/3ee43cb3001f09ab",
+      "level": "series"
+    },
+    "bajaj discover 150f": {
+      "photo": "motor/3ee43cb3001f09ab",
+      "level": "series",
+      "reference_url": "https://www.bikewale.com/bajaj-bikes/discover-150f/images/"
+    },
+    "bajaj discover 150s": {
+      "photo": "motor/3ee43cb3001f09ab",
+      "level": "series",
+      "reference_url": "https://www.bikewale.com/bajaj-bikes/discover-150s/images/"
+    },
+    "bajaj dominar 400": {
+      "photo": "motor/34572648a1ec1a58",
+      "level": "model",
+      "reference_url": "https://www.bikewale.com/bajaj-bikes/dominar-400/"
+    },
+    "bajaj dominar 400 [2018]": {
+      "photo": "motor/34572648a1ec1a58",
+      "level": "model",
+      "reference_url": "https://www.bikewale.com/bajaj-bikes/dominar-400/"
+    },
+    "bajaj kristal": {
+      "photo": "honda-dio",
+      "level": "type",
+      "reference_url": "https://www.bikewale.com/bajaj-bikes/kristal/images/"
+    },
+    "bajaj platina 100": {
+      "photo": "motor/43e5c5108ad9f967",
+      "level": "series",
+      "reference_url": "https://www.bikewale.com/bajaj-bikes/platina-100/"
+    },
+    "bajaj pulsar 125": {
+      "photo": "motor/0df51176b4fee270",
+      "level": "series",
+      "reference_url": "https://www.bikewale.com/bajaj-bikes/pulsar-125/"
+    },
+    "bajaj pulsar 135 ls": {
+      "photo": "motor/0df51176b4fee270",
+      "level": "series"
+    },
+    "bajaj pulsar 150": {
+      "photo": "motor/2c7499213e286535",
+      "level": "model",
+      "reference_url": "https://www.bikewale.com/bajaj-bikes/pulsar-150/"
+    },
+    "bajaj pulsar 150 [2001-2011]": {
+      "photo": "motor/2c7499213e286535",
+      "level": "model",
+      "reference_url": "https://www.bikewale.com/bajaj-bikes/pulsar-150/"
+    },
+    "bajaj pulsar 180": {
+      "photo": "motor/489412c2381d9967",
+      "level": "model",
+      "reference_url": "https://www.bikewale.com/bajaj-bikes/pulsar-180/images/"
+    },
+    "bajaj pulsar 180f": {
+      "photo": "motor/489412c2381d9967",
+      "level": "series",
+      "reference_url": "https://www.bikewale.com/bajaj-bikes/pulsar-180f/images/"
+    },
+    "bajaj pulsar 220 dts-i": {
+      "photo": "motor/1bb713b0757fd7f9",
+      "level": "series",
+      "reference_url": "https://www.bikewale.com/bajaj-bikes/pulsar-220-dts-i/images/"
+    },
+    "bajaj pulsar 220 f": {
+      "photo": "motor/1bb713b0757fd7f9",
+      "level": "series",
+      "reference_url": "https://www.bikewale.com/bajaj-bikes/pulsar-220f/"
+    },
+    "bajaj pulsar 220 fi": {
+      "photo": "motor/1bb713b0757fd7f9",
+      "level": "series"
+    },
+    "bajaj pulsar 220f": {
+      "photo": "motor/1bb713b0757fd7f9",
+      "level": "series",
+      "reference_url": "https://www.bikewale.com/bajaj-bikes/pulsar-220f/"
+    },
+    "bajaj pulsar 220s": {
+      "photo": "motor/1bb713b0757fd7f9",
+      "level": "series"
+    },
+    "bajaj pulsar as150": {
+      "photo": "motor/0df51176b4fee270",
+      "level": "series",
+      "reference_url": "https://www.bikewale.com/bajaj-bikes/pulsar-as150/images/"
+    },
+    "bajaj pulsar as200": {
+      "photo": "motor/0df51176b4fee270",
+      "level": "series",
+      "reference_url": "https://www.bikewale.com/bajaj-bikes/pulsar-as200/images/"
+    },
+    "bajaj pulsar ns 200": {
+      "photo": "motor/29eec286e310a3f8",
+      "level": "model"
+    },
+    "bajaj pulsar ns160": {
+      "photo": "motor/8ba5975c4aa28bb0",
+      "level": "model",
+      "reference_url": "https://www.bikewale.com/bajaj-bikes/pulsar-ns-160/"
+    },
+    "bajaj pulsar ns200": {
+      "photo": "motor/29eec286e310a3f8",
+      "level": "model"
+    },
+    "bajaj pulsar rs 200": {
+      "photo": "motor/20916c2bed8b1857",
+      "level": "model"
+    },
+    "bajaj pulsar rs200": {
+      "photo": "motor/20916c2bed8b1857",
+      "level": "model",
+      "reference_url": "https://www.bikewale.com/bajaj-bikes/pulsar-rs200/images/"
+    },
+    "bajaj super": {
+      "photo": "motor/8d75476f1a56abea",
+      "level": "model",
+      "reference_url": "https://www.bikewale.com/bajaj-bikes/super/images/"
+    },
+    "bajaj v12": {
+      "photo": "motor/2c7499213e286535",
+      "level": "type",
+      "reference_url": "https://www.bikewale.com/bajaj-bikes/v12/images/"
+    },
+    "bajaj v15": {
+      "photo": "motor/2c7499213e286535",
+      "level": "type",
+      "reference_url": "https://www.bikewale.com/bajaj-bikes/v15/images/"
+    },
+    "bajaj xcd": {
+      "photo": "motor/2c7499213e286535",
+      "level": "type",
+      "reference_url": "https://www.bikewale.com/bajaj-bikes/xcd/images/"
+    },
+    "benelli tnt 25": {
+      "photo": "motor/9d0d8f2a80ff32b9",
+      "level": "series"
+    },
+    "bmw g310gs": {
+      "photo": "motor/2c8e095c28b74f97",
+      "level": "model",
+      "reference_url": "https://www.bikewale.com/bmw-bikes/g310gs/images/"
+    },
+    "harley-davidson street 750": {
+      "photo": "motor/c6b94348fca68178",
+      "level": "model"
+    },
+    "harley-davidson street bob": {
+      "photo": "motor/b40ede5a92ba2e49",
+      "level": "model",
+      "reference_url": "https://www.bikewale.com/harleydavidson-bikes/street-bob/"
+    },
+    "hero achiever 150": {
+      "photo": "motor/bb10d12db7136550",
+      "level": "model",
+      "reference_url": "https://www.bikewale.com/hero-bikes/achiever-150/images/"
+    },
+    "hero cbz": {
+      "photo": "motor/10fec598f29b3bc0",
+      "level": "model",
+      "reference_url": "https://www.bikewale.com/hero-bikes/cbz/images/"
+    },
+    "hero cbz xtreme": {
+      "photo": "motor/dc4d0fcdcc77b10d",
+      "level": "model"
+    },
+    "hero cd dawn": {
+      "photo": "motor/72c813f3f0cbea0c",
+      "level": "series",
+      "reference_url": "https://www.bikewale.com/hero-bikes/cd-dawn/images/"
+    },
+    "hero cd deluxe": {
+      "photo": "motor/72c813f3f0cbea0c",
+      "level": "series",
+      "reference_url": "https://www.bikewale.com/hero-bikes/cd-deluxe/images/"
+    },
+    "hero duet": {
+      "photo": "motor/d4b8b2c000d5f2e4",
+      "level": "type",
+      "reference_url": "https://www.bikewale.com/hero-bikes/duet/images/"
+    },
+    "hero extreme": {
+      "photo": "motor/dc4d0fcdcc77b10d",
+      "level": "series",
+      "reference_url": "https://www.bikewale.com/hero-bikes/xtreme/"
+    },
+    "hero glamour": {
+      "photo": "motor/5c65f17d0d810fe8",
+      "level": "type",
+      "reference_url": "https://www.bikewale.com/hero-bikes/glamour/"
+    },
+    "hero glamour 125": {
+      "photo": "motor/5c65f17d0d810fe8",
+      "level": "type",
+      "reference_url": "https://www.bikewale.com/hero-bikes/glamour-125/images/"
+    },
+    "hero glamour fi": {
+      "photo": "motor/5c65f17d0d810fe8",
+      "level": "type",
+      "reference_url": "https://www.bikewale.com/hero-bikes/glamour-fi/images/"
+    },
+    "hero hf deluxe": {
+      "photo": "motor/2e49b9c2fbf5353d",
+      "level": "series",
+      "reference_url": "https://www.bikewale.com/hero-bikes/hf-deluxe/"
+    },
+    "hero hf deluxe i3s": {
+      "photo": "motor/2e49b9c2fbf5353d",
+      "level": "series"
+    },
+    "hero honda achiever": {
+      "photo": "motor/bb10d12db7136550",
+      "level": "model"
+    },
+    "hero honda cbz": {
+      "photo": "motor/10fec598f29b3bc0",
+      "level": "model"
+    },
+    "hero honda cbz extreme": {
+      "photo": "motor/dc4d0fcdcc77b10d",
+      "level": "model"
+    },
+    "hero honda cd deluxe": {
+      "photo": "motor/72c813f3f0cbea0c",
+      "level": "series"
+    },
+    "hero honda cd100": {
+      "photo": "motor/72c813f3f0cbea0c",
+      "level": "model"
+    },
+    "hero honda cd100ss": {
+      "photo": "motor/72c813f3f0cbea0c",
+      "level": "series"
+    },
+    "hero honda glamour": {
+      "photo": "motor/5c65f17d0d810fe8",
+      "level": "type",
+      "reference_url": "https://www.bikewale.com/hero-bikes/glamour/"
+    },
+    "hero honda hunk": {
+      "photo": "motor/96d2c93af03165f0",
+      "level": "model"
+    },
+    "hero honda karizma": {
+      "photo": "motor/ba3b52ed5f42b36b",
+      "level": "model"
+    },
+    "hero honda karizma zmr [2010]": {
+      "photo": "motor/ba3b52ed5f42b36b",
+      "level": "series"
+    },
+    "hero honda passion": {
+      "photo": "motor/5c65f17d0d810fe8",
+      "level": "model",
+      "reference_url": "https://www.bikewale.com/hero-honda-bikes/passion/images/"
+    },
+    "hero honda passion plus": {
+      "photo": "motor/5c65f17d0d810fe8",
+      "level": "series",
+      "reference_url": "https://www.bikewale.com/hero-bikes/passion-plus/"
+    },
+    "hero honda passion pro": {
+      "photo": "motor/a13a3e38e91d88a2",
+      "level": "model"
+    },
+    "hero honda passion pro [2012]": {
+      "photo": "motor/a13a3e38e91d88a2",
+      "level": "model"
+    },
+    "hero honda pleasure": {
+      "photo": "motor/d4b8b2c000d5f2e4",
+      "level": "model"
+    },
+    "hero honda splendor": {
+      "photo": "motor/d7105e640e3c9046",
+      "level": "model"
+    },
+    "hero honda splendor nxg": {
+      "photo": "motor/d7105e640e3c9046",
+      "level": "series"
+    },
+    "hero honda splendor plus": {
+      "photo": "motor/8f0c97c03cbad8a1",
+      "level": "model",
+      "reference_url": "https://www.bikewale.com/hero-bikes/splendor-plus/"
+    },
+    "hero honda splendor pro": {
+      "photo": "motor/30aaa29015c43e66",
+      "level": "model"
+    },
+    "hero honda street smart": {
+      "photo": "motor/5c65f17d0d810fe8",
+      "level": "type"
+    },
+    "hero honda super splendor [2005]": {
+      "photo": "motor/6a8403ee86cf77a8",
+      "level": "model",
+      "reference_url": "https://www.bikewale.com/hero-bikes/super-splendor/"
+    },
+    "hero hunk": {
+      "photo": "motor/96d2c93af03165f0",
+      "level": "model",
+      "reference_url": "https://www.bikewale.com/hero-bikes/hunk/images/"
+    },
+    "hero ignitor": {
+      "photo": "motor/b519812afe7fee4e",
+      "level": "model",
+      "reference_url": "https://www.bikewale.com/hero-bikes/ignitor/images/"
+    },
+    "hero ignitor disc": {
+      "photo": "motor/b519812afe7fee4e",
+      "level": "series"
+    },
+    "hero karizma 2014": {
+      "photo": "motor/ba3b52ed5f42b36b",
+      "level": "series"
+    },
+    "hero karizma [2003-2014]": {
+      "photo": "motor/ba3b52ed5f42b36b",
+      "level": "model"
+    },
+    "hero karizma zmr": {
+      "photo": "motor/ba3b52ed5f42b36b",
+      "level": "series"
+    },
+    "hero maestro": {
+      "photo": "motor/6931b7f087d2d3cc",
+      "level": "model"
+    },
+    "hero maestro edge": {
+      "photo": "motor/6931b7f087d2d3cc",
+      "level": "series"
+    },
+    "hero passion pro": {
+      "photo": "motor/a13a3e38e91d88a2",
+      "level": "model"
+    },
+    "hero passion pro 110": {
+      "photo": "motor/a13a3e38e91d88a2",
+      "level": "series"
+    },
+    "hero passion pro i3s": {
+      "photo": "motor/a13a3e38e91d88a2",
+      "level": "series",
+      "reference_url": "https://www.bikewale.com/hero-bikes/passion-pro-i3s/images/"
+    },
+    "hero passion pro tr": {
+      "photo": "motor/a13a3e38e91d88a2",
+      "level": "series",
+      "reference_url": "https://www.bikewale.com/hero-bikes/passion-pro-tr/images/"
+    },
+    "hero passion x pro": {
+      "photo": "motor/5c65f17d0d810fe8",
+      "level": "series"
+    },
+    "hero passion x pro [2016-2017]": {
+      "photo": "motor/5c65f17d0d810fe8",
+      "level": "series"
+    },
+    "hero passion xpro": {
+      "photo": "motor/5c65f17d0d810fe8",
+      "level": "series",
+      "reference_url": "https://www.bikewale.com/hero-bikes/passion-xpro/images/"
+    },
+    "hero pleasure": {
+      "photo": "motor/d4b8b2c000d5f2e4",
+      "level": "model"
+    },
+    "hero pleasure [2005-2015]": {
+      "photo": "motor/d4b8b2c000d5f2e4",
+      "level": "model"
+    },
+    "hero splender ismart": {
+      "photo": "motor/4705b5fcd3368c52",
+      "level": "series"
+    },
+    "hero splender plus": {
+      "photo": "motor/8f0c97c03cbad8a1",
+      "level": "model",
+      "reference_url": "https://www.bikewale.com/hero-bikes/splendor-plus/"
+    },
+    "hero splendor ismart": {
+      "photo": "motor/4705b5fcd3368c52",
+      "level": "series"
+    },
+    "hero splendor nxg": {
+      "photo": "motor/d7105e640e3c9046",
+      "level": "series"
+    },
+    "hero splendor plus": {
+      "photo": "motor/8f0c97c03cbad8a1",
+      "level": "model",
+      "reference_url": "https://www.bikewale.com/hero-bikes/splendor-plus/"
+    },
+    "hero splendor plus i3s": {
+      "photo": "motor/8f0c97c03cbad8a1",
+      "level": "series",
+      "reference_url": "https://www.bikewale.com/hero-bikes/splendor-plus-i3s/images/"
+    },
+    "hero splendor pro": {
+      "photo": "motor/30aaa29015c43e66",
+      "level": "model"
+    },
+    "hero super splendor": {
+      "photo": "motor/6a8403ee86cf77a8",
+      "level": "model",
+      "reference_url": "https://www.bikewale.com/hero-bikes/super-splendor/"
+    },
+    "hero xpulse 200": {
+      "photo": "motor/913b4024227c1d29",
+      "level": "model"
+    },
+    "hero xpulse 200t": {
+      "photo": "motor/913b4024227c1d29",
+      "level": "series",
+      "reference_url": "https://www.bikewale.com/hero-bikes/xpulse-200t/images/"
+    },
+    "hero xtreme 200r": {
+      "photo": "motor/dc4d0fcdcc77b10d",
+      "level": "series",
+      "reference_url": "https://www.bikewale.com/hero-bikes/xtreme-200r/images/"
+    },
+    "hero xtreme 2014": {
+      "photo": "motor/dc4d0fcdcc77b10d",
+      "level": "series",
+      "reference_url": "https://www.bikewale.com/hero-bikes/xtreme-2014/images/"
+    },
+    "hero xtreme [2013-2014]": {
+      "photo": "motor/dc4d0fcdcc77b10d",
+      "level": "series",
+      "reference_url": "https://www.bikewale.com/hero-bikes/xtreme/"
+    },
+    "hero xtreme sports": {
+      "photo": "motor/dc4d0fcdcc77b10d",
+      "level": "series",
+      "reference_url": "https://www.bikewale.com/hero-bikes/xtreme-sports/images/"
+    },
+    "honda activa 125": {
+      "photo": "motor/5673cbb350857099",
+      "level": "series",
+      "reference_url": "https://www.bikewale.com/honda-bikes/activa-125/"
+    },
+    "honda activa 125 [2016-2017]": {
+      "photo": "motor/5673cbb350857099",
+      "level": "series",
+      "reference_url": "https://www.bikewale.com/honda-bikes/activa-125/"
+    },
+    "honda activa 3g": {
+      "photo": "motor/5e7144149b4272ab",
+      "level": "model",
+      "reference_url": "https://www.bikewale.com/honda-bikes/activa-3g/images/"
+    },
+    "honda activa 4g": {
+      "photo": "motor/5673cbb350857099",
+      "level": "series",
+      "reference_url": "https://www.bikewale.com/honda-bikes/activa-4g/images/"
+    },
+    "honda activa 5g": {
+      "photo": "motor/5673cbb350857099",
+      "level": "series",
+      "reference_url": "https://www.bikewale.com/honda-bikes/activa-5g/images/"
+    },
+    "honda activa [2000-2015]": {
+      "photo": "motor/5673cbb350857099",
+      "level": "model"
+    },
+    "honda activa i": {
+      "photo": "motor/01b76a8685e1c46a",
+      "level": "model",
+      "reference_url": "https://www.bikewale.com/honda-bikes/activa-i/images/"
+    },
+    "honda activa i [2016-2017]": {
+      "photo": "motor/01b76a8685e1c46a",
+      "level": "model",
+      "reference_url": "https://www.bikewale.com/honda-bikes/activa-i/images/"
+    },
+    "honda aviator": {
+      "photo": "motor/19a7750d54fa2f48",
+      "level": "model",
+      "reference_url": "https://www.bikewale.com/honda-bikes/aviator/images/"
+    },
+    "honda cb hornet 160r": {
+      "photo": "motor/5b78a80abb570d7c",
+      "level": "model"
+    },
+    "honda cb shine": {
+      "photo": "motor/1bf652c053348e4b",
+      "level": "series"
+    },
+    "honda cb shine sp": {
+      "photo": "motor/1bf652c053348e4b",
+      "level": "series",
+      "reference_url": "https://www.bikewale.com/honda-bikes/cb-shine-sp/images/"
+    },
+    "honda cb trigger": {
+      "photo": "motor/e84d6c0b2cb9392c",
+      "level": "model"
+    },
+    "honda cb twister": {
+      "photo": "motor/a1f591b8d924063c",
+      "level": "model"
+    },
+    "honda cb unicorn": {
+      "photo": "motor/e7140b52597786e1",
+      "level": "series"
+    },
+    "honda cb unicorn 150": {
+      "photo": "motor/e7140b52597786e1",
+      "level": "series",
+      "reference_url": "https://www.bikewale.com/honda-bikes/cb-unicorn-150/images/"
+    },
+    "honda cb unicorn 160": {
+      "photo": "motor/e7140b52597786e1",
+      "level": "series",
+      "reference_url": "https://www.bikewale.com/honda-bikes/cb-unicorn-160/images/"
+    },
+    "honda cb unicorn dazzler": {
+      "photo": "motor/969763fc6c45dc2b",
+      "level": "model"
+    },
+    "honda cbf stunner": {
+      "photo": "motor/1bf652c053348e4b",
+      "level": "type"
+    },
+    "honda cbr 150": {
+      "photo": "motor/ad146e29856fc722",
+      "level": "series"
+    },
+    "honda cbr-250r": {
+      "photo": "motor/b6da48d80cb1c6ef",
+      "level": "model",
+      "reference_url": "https://www.bikewale.com/honda-bikes/cbr-250r/images/"
+    },
+    "honda cbr150 r": {
+      "photo": "motor/ad146e29856fc722",
+      "level": "model"
+    },
+    "honda dio": {
+      "photo": "honda-dio",
+      "level": "model",
+      "reference_url": "https://www.bikewale.com/honda-bikes/dio/"
+    },
+    "honda dream neo": {
+      "photo": "motor/1bf652c053348e4b",
+      "level": "type",
+      "reference_url": "https://www.bikewale.com/honda-bikes/dream-neo/images/"
+    },
+    "honda dream yuga": {
+      "photo": "motor/1bf652c053348e4b",
+      "level": "type",
+      "reference_url": "https://www.bikewale.com/honda-bikes/dream-yuga/images/"
+    },
+    "honda grazia": {
+      "photo": "honda-dio",
+      "level": "type",
+      "reference_url": "https://www.bikewale.com/honda-bikes/grazia/images/"
+    },
+    "honda karizma": {
+      "photo": "motor/ba3b52ed5f42b36b",
+      "level": "series"
+    },
+    "honda livo": {
+      "photo": "motor/1bf652c053348e4b",
+      "level": "type",
+      "reference_url": "https://www.bikewale.com/honda-bikes/livo/"
+    },
+    "honda navi": {
+      "photo": "motor/0a783e29d62e37f6",
+      "level": "model",
+      "reference_url": "https://www.bikewale.com/honda-bikes/navi/images/"
+    },
+    "honda navi [2016-2017]": {
+      "photo": "motor/0a783e29d62e37f6",
+      "level": "model",
+      "reference_url": "https://www.bikewale.com/honda-bikes/navi/images/"
+    },
+    "honda shine": {
+      "photo": "motor/1bf652c053348e4b",
+      "level": "model"
+    },
+    "honda x-blade": {
+      "photo": "motor/1bf652c053348e4b",
+      "level": "type",
+      "reference_url": "https://www.bikewale.com/honda-bikes/x-blade/images/"
+    },
+    "hyosung gt250r": {
+      "photo": "motor/2a8295f004489bf3",
+      "level": "model",
+      "reference_url": "https://www.bikewale.com/hyosung-bikes/gt250r/images/"
+    },
+    "jawa 42": {
+      "photo": "motor/ae2600f231a22ca9",
+      "level": "model",
+      "reference_url": "https://www.bikewale.com/jawa-bikes/42/"
+    },
+    "jawa standard": {
+      "photo": "royal-enfield-classic-350",
+      "level": "type",
+      "reference_url": "https://www.bikewale.com/jawa-bikes/standard/images/"
+    },
+    "kawasaki ninja 250r": {
+      "photo": "motor/2a42b61ddeb33380",
+      "level": "model"
+    },
+    "kawasaki ninja 300": {
+      "photo": "motor/81b434d7769034fc",
+      "level": "model",
+      "reference_url": "https://www.bikewale.com/kawasaki-bikes/ninja-300/"
+    },
+    "kawasaki ninja 650 [2018-2019]": {
+      "photo": "motor/94342ef942f17f4d",
+      "level": "model",
+      "reference_url": "https://www.bikewale.com/kawasaki-bikes/ninja-650/"
+    },
+    "ktm 125 duke": {
+      "photo": "motor/1f04cd94c77fc0e3",
+      "level": "model",
+      "reference_url": "https://www.bikewale.com/ktm-bikes/125-duke/"
+    },
+    "ktm 200 duke": {
+      "photo": "motor/1a5c8e380f5bdae8",
+      "level": "model",
+      "reference_url": "https://www.bikewale.com/ktm-bikes/200-duke/images/"
+    },
+    "ktm 250 duke": {
+      "photo": "motor/1f04cd94c77fc0e3",
+      "level": "series"
+    },
+    "ktm 390 duke": {
+      "photo": "motor/0f9c518853201b26",
+      "level": "model",
+      "reference_url": "https://www.bikewale.com/ktm-bikes/390-duke/"
+    },
+    "ktm 390 duke abs [2013-2016]": {
+      "photo": "motor/0f9c518853201b26",
+      "level": "series"
+    },
+    "ktm rc 200": {
+      "photo": "motor/863c4453f9669f74",
+      "level": "model",
+      "reference_url": "https://www.bikewale.com/ktm-bikes/rc-200/"
+    },
+    "ktm rc 390": {
+      "photo": "motor/f8c2197008becc42",
+      "level": "model",
+      "reference_url": "https://www.bikewale.com/ktm-bikes/rc-390/"
+    },
+    "ktm rc200": {
+      "photo": "motor/863c4453f9669f74",
+      "level": "model",
+      "reference_url": "https://www.bikewale.com/ktm-bikes/rc-200/"
+    },
+    "ktm rc390": {
+      "photo": "motor/f8c2197008becc42",
+      "level": "model",
+      "reference_url": "https://www.bikewale.com/ktm-bikes/rc-390/"
+    },
+    "mahindra flyte": {
+      "photo": "honda-dio",
+      "level": "type",
+      "reference_url": "https://www.bikewale.com/mahindra-bikes/flyte/images/"
+    },
+    "mahindra gusto": {
+      "photo": "honda-dio",
+      "level": "type",
+      "reference_url": "https://www.bikewale.com/mahindra-bikes/gusto/images/"
+    },
+    "mahindra mojo xt300": {
+      "photo": "motor/5b3165fb190cfcc6",
+      "level": "series",
+      "reference_url": "https://www.bikewale.com/mahindra-bikes/mojo-xt300/images/"
+    },
+    "mahindra rodeo": {
+      "photo": "motor/5e93d190409a32ce",
+      "level": "series",
+      "reference_url": "https://www.bikewale.com/mahindra-bikes/rodeo/images/"
+    },
+    "royal enfield bullet 350": {
+      "photo": "motor/f1f185f3755bd1fc",
+      "level": "model",
+      "reference_url": "https://www.bikewale.com/royalenfield-bikes/bullet-350/images/"
+    },
+    "royal enfield bullet 350 [2007-2011]": {
+      "photo": "motor/f1f185f3755bd1fc",
+      "level": "model",
+      "reference_url": "https://www.bikewale.com/royalenfield-bikes/bullet-350/images/"
+    },
+    "royal enfield bullet 500": {
+      "photo": "motor/91f0d46e4e60ba60",
+      "level": "model",
+      "reference_url": "https://www.bikewale.com/royalenfield-bikes/bullet-500/images/"
+    },
+    "royal enfield classic 350": {
+      "photo": "royal-enfield-classic-350",
+      "level": "model",
+      "reference_url": "https://www.bikewale.com/royalenfield-bikes/classic-350/"
+    },
+    "royal enfield classic 500": {
+      "photo": "motor/1dd078fb11fca49f",
+      "level": "model",
+      "reference_url": "https://www.bikewale.com/royalenfield-bikes/classic-500/images/"
+    },
+    "royal enfield classic chrome": {
+      "photo": "motor/1dd078fb11fca49f",
+      "level": "series"
+    },
+    "royal enfield classic desert storm": {
+      "photo": "motor/699722853ec12c42",
+      "level": "model",
+      "reference_url": "https://www.bikewale.com/royalenfield-bikes/classic-desert-storm/images/"
+    },
+    "royal enfield classic gunmetal grey": {
+      "photo": "motor/1dd078fb11fca49f",
+      "level": "series",
+      "reference_url": "https://www.bikewale.com/royalenfield-bikes/classic-gunmetal-grey/images/"
+    },
+    "royal enfield classic signals": {
+      "photo": "motor/dba210430cc4d853",
+      "level": "model",
+      "reference_url": "https://www.bikewale.com/royalenfield-bikes/classic-signals/images/"
+    },
+    "royal enfield classic squadron blue": {
+      "photo": "motor/1dd078fb11fca49f",
+      "level": "series",
+      "reference_url": "https://www.bikewale.com/royalenfield-bikes/classic-squadron-blue/images/"
+    },
+    "royal enfield classic stealth black": {
+      "photo": "motor/1dd078fb11fca49f",
+      "level": "series",
+      "reference_url": "https://www.bikewale.com/royalenfield-bikes/classic-stealth-black/images/"
+    },
+    "royal enfield continental gt 650": {
+      "photo": "motor/fb540d2732c9f6c6",
+      "level": "model",
+      "reference_url": "https://www.bikewale.com/royalenfield-bikes/continental-gt-650/"
+    },
+    "royal enfield continental gt [2013 - 2018]": {
+      "photo": "motor/a40e33221786010b",
+      "level": "series"
+    },
+    "royal enfield electra 4 s": {
+      "photo": "motor/6e553fa8fb0c751d",
+      "level": "series",
+      "reference_url": "https://www.bikewale.com/royalenfield-bikes/electra-4-s/images/"
+    },
+    "royal enfield electra 5 s": {
+      "photo": "motor/6e553fa8fb0c751d",
+      "level": "series",
+      "reference_url": "https://www.bikewale.com/royalenfield-bikes/electra-5-s/images/"
+    },
+    "royal enfield electra twinspark": {
+      "photo": "motor/6e553fa8fb0c751d",
+      "level": "series",
+      "reference_url": "https://www.bikewale.com/royalenfield-bikes/electra-twinspark/images/"
+    },
+    "royal enfield himalayan": {
+      "photo": "motor/21f5e633f5498bbf",
+      "level": "model",
+      "reference_url": "https://www.bikewale.com/royalenfield-bikes/himalayan/"
+    },
+    "royal enfield interceptor 650": {
+      "photo": "motor/b147ab3a9bb5389d",
+      "level": "model",
+      "reference_url": "https://www.bikewale.com/royalenfield-bikes/interceptor-650/images/"
+    },
+    "royal enfield machismo": {
+      "photo": "motor/39ec50a8a8830c13",
+      "level": "model",
+      "reference_url": "https://www.bikewale.com/royalenfield-bikes/machismo/images/"
+    },
+    "royal enfield thunder 350": {
+      "photo": "motor/f28d7f6de822aec3",
+      "level": "model"
+    },
+    "royal enfield thunder 500": {
+      "photo": "motor/09a520c29ceca070",
+      "level": "model"
+    },
+    "royal enfield thunderbird 350": {
+      "photo": "motor/f28d7f6de822aec3",
+      "level": "model"
+    },
+    "royal enfield thunderbird 350x": {
+      "photo": "motor/f28d7f6de822aec3",
+      "level": "series",
+      "reference_url": "https://www.bikewale.com/royalenfield-bikes/thunderbird-350x/images/"
+    },
+    "royal enfield thunderbird 500": {
+      "photo": "motor/09a520c29ceca070",
+      "level": "model",
+      "reference_url": "https://www.bikewale.com/royalenfield-bikes/thunderbird-500/images/"
+    },
+    "royal enfield thunderbird 500x": {
+      "photo": "motor/09a520c29ceca070",
+      "level": "series",
+      "reference_url": "https://www.bikewale.com/royalenfield-bikes/thunderbird-500x/images/"
+    },
+    "suzuki access 125": {
+      "photo": "motor/f57fdaa97bdc41cb",
+      "level": "model",
+      "reference_url": "https://www.bikewale.com/suzuki-bikes/access-125/"
+    },
+    "suzuki access 125 [2007-2016]": {
+      "photo": "motor/f57fdaa97bdc41cb",
+      "level": "model",
+      "reference_url": "https://www.bikewale.com/suzuki-bikes/access-125/"
+    },
+    "suzuki gixxer [2014-2018]": {
+      "photo": "motor/2dff29e04239ea3c",
+      "level": "model",
+      "reference_url": "https://www.bikewale.com/suzuki-bikes/gixxer/"
+    },
+    "suzuki gixxer sf": {
+      "photo": "motor/a7aa6df2f40e7412",
+      "level": "series",
+      "reference_url": "https://www.bikewale.com/suzuki-bikes/gixxer-sf/"
+    },
+    "suzuki gixxer sf fi": {
+      "photo": "motor/a7aa6df2f40e7412",
+      "level": "series",
+      "reference_url": "https://www.bikewale.com/suzuki-bikes/gixxer-sf-fi/images/"
+    },
+    "suzuki gs150r": {
+      "photo": "motor/2dff29e04239ea3c",
+      "level": "type",
+      "reference_url": "https://www.bikewale.com/suzuki-bikes/gs150r/images/"
+    },
+    "suzuki gsx s750": {
+      "photo": "motor/bc1c0a4d91e4771c",
+      "level": "model",
+      "reference_url": "https://www.bikewale.com/suzuki-bikes/gsx-s750/images/"
+    },
+    "suzuki intruder 150": {
+      "photo": "motor/d47e57a9986ddde6",
+      "level": "type",
+      "reference_url": "https://www.bikewale.com/suzuki-bikes/intruder-150/images/"
+    },
+    "suzuki intruder 150 fi": {
+      "photo": "motor/d47e57a9986ddde6",
+      "level": "type",
+      "reference_url": "https://www.bikewale.com/suzuki-bikes/intruder-150-fi/images/"
+    },
+    "suzuki let''s": {
+      "photo": "motor/f6efbee2ccf0789f",
+      "level": "series"
+    },
+    "suzuki slingshot": {
+      "photo": "motor/2dff29e04239ea3c",
+      "level": "type"
+    },
+    "suzuki swish [2012-2015]": {
+      "photo": "motor/f57fdaa97bdc41cb",
+      "level": "type"
+    },
+    "tvs apache [2006]": {
+      "photo": "motor/a8ce438025956f88",
+      "level": "series",
+      "reference_url": "https://www.bikewale.com/tvs-bikes/apache/images/"
+    },
+    "tvs apache rr310": {
+      "photo": "motor/0b9f651b28e17840",
+      "level": "model",
+      "reference_url": "https://www.bikewale.com/tvs-bikes/apache-rr-310/"
+    },
+    "tvs apache rtr 160": {
+      "photo": "motor/a8ce438025956f88",
+      "level": "series"
+    },
+    "tvs apache rtr 160 4v": {
+      "photo": "motor/a8ce438025956f88",
+      "level": "model",
+      "reference_url": "https://www.bikewale.com/tvs-bikes/apache-rtr-160-4v/"
+    },
+    "tvs apache rtr 180": {
+      "photo": "motor/61d3b9b30392529d",
+      "level": "model",
+      "reference_url": "https://www.bikewale.com/tvs-bikes/apache-rtr-180/images/"
+    },
+    "tvs apache rtr 200 4v": {
+      "photo": "motor/2d6d86fd20e232e3",
+      "level": "model",
+      "reference_url": "https://www.bikewale.com/tvs-bikes/apache-rtr-200-4v/images/"
+    },
+    "tvs centra": {
+      "photo": "motor/3ba4a887ab6cd426",
+      "level": "type",
+      "reference_url": "https://www.bikewale.com/tvs-bikes/centra/images/"
+    },
+    "tvs excel": {
+      "photo": "motor/fbff9ee3d1a68445",
+      "level": "type",
+      "reference_url": "https://www.bikewale.com/tvs-bikes/excel/images/"
+    },
+    "tvs flame": {
+      "photo": "motor/3ba4a887ab6cd426",
+      "level": "type",
+      "reference_url": "https://www.bikewale.com/tvs-bikes/flame/images/"
+    },
+    "tvs jupiter": {
+      "photo": "motor/c30d3485150d20f0",
+      "level": "model",
+      "reference_url": "https://www.bikewale.com/tvs-bikes/jupiter/"
+    },
+    "tvs jupyter": {
+      "photo": "motor/c30d3485150d20f0",
+      "level": "model",
+      "reference_url": "https://www.bikewale.com/tvs-bikes/jupiter/"
+    },
+    "tvs max dlx": {
+      "photo": "motor/3ba4a887ab6cd426",
+      "level": "type",
+      "reference_url": "https://www.bikewale.com/tvs-bikes/max-dlx/images/"
+    },
+    "tvs radeon": {
+      "photo": "motor/e82c3164588da507",
+      "level": "model",
+      "reference_url": "https://www.bikewale.com/tvs-bikes/radeon/"
+    },
+    "tvs scooty pep dlx": {
+      "photo": "motor/e2d993a4b37df484",
+      "level": "series",
+      "reference_url": "https://www.bikewale.com/tvs-bikes/scooty-pep-dlx/images/"
+    },
+    "tvs scooty pep plus": {
+      "photo": "motor/e2d993a4b37df484",
+      "level": "series"
+    },
+    "tvs scooty streak": {
+      "photo": "motor/e2d993a4b37df484",
+      "level": "model"
+    },
+    "tvs scooty zest 110": {
+      "photo": "motor/e2d993a4b37df484",
+      "level": "series"
+    },
+    "tvs spectra": {
+      "photo": "motor/c30d3485150d20f0",
+      "level": "type",
+      "reference_url": "https://www.bikewale.com/tvs-bikes/spectra/images/"
+    },
+    "tvs sport": {
+      "photo": "motor/3ba4a887ab6cd426",
+      "level": "type",
+      "reference_url": "https://www.tvsmotor.com/tvs-sport/images"
+    },
+    "tvs star city": {
+      "photo": "motor/3ba4a887ab6cd426",
+      "level": "model"
+    },
+    "tvs star city plus": {
+      "photo": "motor/3ba4a887ab6cd426",
+      "level": "series",
+      "reference_url": "https://www.bikewale.com/tvs-bikes/star-city-plus/images/"
+    },
+    "tvs streak": {
+      "photo": "motor/e2d993a4b37df484",
+      "level": "model",
+      "reference_url": "https://www.bikewale.com/tvs-bikes/streak/images/"
+    },
+    "tvs victor": {
+      "photo": "motor/3ba4a887ab6cd426",
+      "level": "type",
+      "reference_url": "https://www.bikewale.com/tvs-bikes/victor/images/"
+    },
+    "tvs victor glx": {
+      "photo": "motor/3ba4a887ab6cd426",
+      "level": "type",
+      "reference_url": "https://www.bikewale.com/tvs-bikes/victor-glx/images/"
+    },
+    "tvs wego": {
+      "photo": "motor/b6d70f08593fd23c",
+      "level": "model",
+      "reference_url": "https://www.bikewale.com/tvs-bikes/wego/images/"
+    },
+    "tvs xl 100": {
+      "photo": "motor/fbff9ee3d1a68445",
+      "level": "model"
+    },
+    "tvs xl 100 heavy duty": {
+      "photo": "motor/fbff9ee3d1a68445",
+      "level": "series",
+      "reference_url": "https://www.bikewale.com/tvs-bikes/xl-100-heavy-duty/"
+    },
+    "um renegade commando": {
+      "photo": "motor/12457a03aa5459cd",
+      "level": "series",
+      "reference_url": "https://www.bikewale.com/um-bikes/renegade-commando/images/"
+    },
+    "um renegade mojave": {
+      "photo": "motor/12457a03aa5459cd",
+      "level": "series",
+      "reference_url": "https://www.bikewale.com/um-bikes/renegade-mojave/images/"
+    },
+    "vespa lx 125": {
+      "photo": "motor/7726008a37a58b6b",
+      "level": "model",
+      "reference_url": "https://www.bikewale.com/vespa-bikes/lx-125/images/"
+    },
+    "vespa sxl 149": {
+      "photo": "motor/7726008a37a58b6b",
+      "level": "type"
+    },
+    "vespa vx 125": {
+      "photo": "motor/7726008a37a58b6b",
+      "level": "type"
+    },
+    "yamaha alpha": {
+      "photo": "motor/e8875c1e1728746c",
+      "level": "type"
+    },
+    "yamaha cygnus ray zr": {
+      "photo": "motor/e8875c1e1728746c",
+      "level": "type",
+      "reference_url": "https://www.bikewale.com/yamaha-bikes/cygnus-ray-zr/images/"
+    },
+    "yamaha fascino 110": {
+      "photo": "motor/e8875c1e1728746c",
+      "level": "series",
+      "reference_url": "https://www.bikewale.com/yamaha-bikes/fascino-110/images/"
+    },
+    "yamaha fazer": {
+      "photo": "motor/3187dd5043a355bf",
+      "level": "series"
+    },
+    "yamaha fazer 25": {
+      "photo": "motor/3187dd5043a355bf",
+      "level": "series",
+      "reference_url": "https://www.bikewale.com/yamaha-bikes/fazer-25/images/"
+    },
+    "yamaha fazer [2009-2016]": {
+      "photo": "motor/3187dd5043a355bf",
+      "level": "series"
+    },
+    "yamaha fazer dlx": {
+      "photo": "motor/3187dd5043a355bf",
+      "level": "series",
+      "reference_url": "https://www.bikewale.com/yamaha-bikes/fazer-dlx/images/"
+    },
+    "yamaha fazer fi v 2.0 [2016-2018]": {
+      "photo": "motor/3187dd5043a355bf",
+      "level": "series"
+    },
+    "yamaha fz 16": {
+      "photo": "motor/01b42e5ef7eaab7e",
+      "level": "model"
+    },
+    "yamaha fz s": {
+      "photo": "motor/417ff159725ddbcd",
+      "level": "model"
+    },
+    "yamaha fz s [2012-2016]": {
+      "photo": "motor/417ff159725ddbcd",
+      "level": "model"
+    },
+    "yamaha fz s v 2.0": {
+      "photo": "motor/417ff159725ddbcd",
+      "level": "series"
+    },
+    "yamaha fz v 2.0": {
+      "photo": "motor/01b42e5ef7eaab7e",
+      "level": "series"
+    },
+    "yamaha fz16": {
+      "photo": "motor/01b42e5ef7eaab7e",
+      "level": "model",
+      "reference_url": "https://www.bikewale.com/yamaha-bikes/fz16/images/"
+    },
+    "yamaha fz25": {
+      "photo": "motor/01b42e5ef7eaab7e",
+      "level": "series",
+      "reference_url": "https://www.bikewale.com/yamaha-bikes/fz25/images/"
+    },
+    "yamaha gladiator": {
+      "photo": "motor/18b87648861f7084",
+      "level": "model",
+      "reference_url": "https://www.bikewale.com/yamaha-bikes/gladiator/images/"
+    },
+    "yamaha ray z": {
+      "photo": "motor/e8875c1e1728746c",
+      "level": "type",
+      "reference_url": "https://www.bikewale.com/yamaha-bikes/ray-z/images/"
+    },
+    "yamaha rx": {
+      "photo": "motor/71de51f5e7162682",
+      "level": "series",
+      "reference_url": "https://www.bikewale.com/yamaha-bikes/rx/images/"
+    },
+    "yamaha rx135": {
+      "photo": "motor/71de51f5e7162682",
+      "level": "model",
+      "reference_url": "https://www.bikewale.com/yamaha-bikes/rx135/images/"
+    },
+    "yamaha rxg": {
+      "photo": "motor/71de51f5e7162682",
+      "level": "series",
+      "reference_url": "https://www.bikewale.com/yamaha-bikes/rxg/images/"
+    },
+    "yamaha saluto": {
+      "photo": "motor/6e37f7980fbc90db",
+      "level": "model",
+      "reference_url": "https://www.bikewale.com/yamaha-bikes/saluto/images/"
+    },
+    "yamaha saluto rx": {
+      "photo": "motor/6e37f7980fbc90db",
+      "level": "series",
+      "reference_url": "https://www.bikewale.com/yamaha-bikes/saluto-rx/images/"
+    },
+    "yamaha sz [2013-2014]": {
+      "photo": "motor/c786b551d6ae401a",
+      "level": "series"
+    },
+    "yamaha sz rr v 2.0": {
+      "photo": "motor/c786b551d6ae401a",
+      "level": "series"
+    },
+    "yamaha sz x": {
+      "photo": "motor/c786b551d6ae401a",
+      "level": "model"
+    },
+    "yamaha sz-s": {
+      "photo": "motor/c786b551d6ae401a",
+      "level": "series"
+    },
+    "yamaha ybr 125": {
+      "photo": "motor/bcd09525a6667823",
+      "level": "model"
+    },
+    "yamaha yzf r15 [2011-2018]": {
+      "photo": "motor/db119c58fc90dc99",
+      "level": "model"
+    },
+    "yamaha yzf r15 s": {
+      "photo": "motor/db119c58fc90dc99",
+      "level": "series",
+      "reference_url": "https://www.bikewale.com/yamaha-bikes/yzf-r15-s/images/"
+    },
+    "yamaha yzf r15 v3": {
+      "photo": "motor/e5d691ea2519bfe7",
+      "level": "model",
+      "reference_url": "https://www.bikewale.com/yamaha-bikes/yzf-r15-v3/images/"
+    },
+    "yamaha yzf r3": {
+      "photo": "motor/283a468b2d6a0a4b",
+      "level": "model",
+      "reference_url": "https://www.bikewale.com/yamaha-bikes/yzf-r3/images/"
+    },
+    "yo style": {
+      "photo": "honda-dio",
+      "level": "type",
+      "reference_url": "https://www.bikewale.com/yo-bikes/style/images/"
+    }
+  },
+  "photos": {
+    "royal-enfield-classic-350": {
+      "asset": "royal-enfield-classic-350",
+      "model": "Royal Enfield Classic 350",
+      "author": "Tirthrajnbarot",
+      "source": "https://commons.wikimedia.org/wiki/File:Royal_Enfield_Classic_350_SideView.JPG",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    "honda-dio": {
+      "asset": "honda-dio",
+      "model": "Honda Dio 102 cc",
+      "author": "Khaosaming",
+      "source": "https://commons.wikimedia.org/wiki/File:Honda_Dio_102cc_India.JPG",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    "motor/eabd47d326b7fa73": {
+      "asset": "motor/eabd47d326b7fa73",
+      "model": "Aprilia SR",
+      "author": "Iain Dawson",
+      "source": "https://commons.wikimedia.org/wiki/File:Aprilia_SR.jpg",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0"
+    },
+    "motor/1e5f88f5460093a7": {
+      "asset": "motor/1e5f88f5460093a7",
+      "model": "Bajaj Avenger 220 DTS-i",
+      "author": "Deepankarsarkar",
+      "source": "https://commons.wikimedia.org/wiki/File:Bajaj_Avenger_220_DTS-i.jpg",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "motor/d22bf80c260b0733": {
+      "asset": "motor/d22bf80c260b0733",
+      "model": "Bajaj Avenger 160",
+      "author": "Figwood",
+      "source": "https://commons.wikimedia.org/wiki/File:Bajaj_Avenger_160.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "motor/3de266fe77a8bd05": {
+      "asset": "motor/3de266fe77a8bd05",
+      "model": "Bajaj Avenger Street 150",
+      "author": "Sumitsgaikwad",
+      "source": "https://commons.wikimedia.org/wiki/File:Bajaj_Avenger_street_150.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "motor/d47e57a9986ddde6": {
+      "asset": "motor/d47e57a9986ddde6",
+      "model": "Bajaj Avenger 220",
+      "author": "Anderson Whale",
+      "source": "https://commons.wikimedia.org/wiki/File:Bajaj_Avenger_220.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "motor/3b9a0a0e7c0ccfc3": {
+      "asset": "motor/3b9a0a0e7c0ccfc3",
+      "model": "Bajaj Boxer BM 150",
+      "author": "Axxter99",
+      "source": "https://commons.wikimedia.org/wiki/File:Bajaj_Boxer_BM_150.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "motor/26ba735c18065183": {
+      "asset": "motor/26ba735c18065183",
+      "model": "Bajaj CT 100",
+      "author": "Adbh266",
+      "source": "https://commons.wikimedia.org/wiki/File:Bajaj_CT_100_bike.jpg",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "motor/3ee43cb3001f09ab": {
+      "asset": "motor/3ee43cb3001f09ab",
+      "model": "Bajaj Discover DTS-Si",
+      "author": "Irrigator",
+      "source": "https://commons.wikimedia.org/wiki/File:Bajajdiscover.jpg",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0"
+    },
+    "motor/34572648a1ec1a58": {
+      "asset": "motor/34572648a1ec1a58",
+      "model": "Bajaj Dominar 400",
+      "author": "Retired electrician",
+      "source": "https://commons.wikimedia.org/wiki/File:Moscow,_Bajaj_Dominar_400_green,_Aug_2026_05.jpg",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    },
+    "motor/43e5c5108ad9f967": {
+      "asset": "motor/43e5c5108ad9f967",
+      "model": "Bajaj Platina 110",
+      "author": "Rameshpayan27",
+      "source": "https://commons.wikimedia.org/wiki/File:Bajaj_Platina_110_cc.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "motor/29eec286e310a3f8": {
+      "asset": "motor/29eec286e310a3f8",
+      "model": "Bajaj Pulsar 200 NS",
+      "author": "25 Cents FC",
+      "source": "https://commons.wikimedia.org/wiki/File:Bajaj_Pulsar_200_NS.jpg",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "motor/0df51176b4fee270": {
+      "asset": "motor/0df51176b4fee270",
+      "model": "Bajaj Pulsar",
+      "author": "Subhash Chandra from Bangalore, India",
+      "source": "https://commons.wikimedia.org/wiki/File:Red_Bajaj_Pulsar_outside_hotel_in_Goa.jpg",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0"
+    },
+    "motor/20916c2bed8b1857": {
+      "asset": "motor/20916c2bed8b1857",
+      "model": "Bajaj Pulsar RS200",
+      "author": "Ritinkar Malakar",
+      "source": "https://commons.wikimedia.org/wiki/File:Bajaj_Pulsar_RS200.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "motor/8ba5975c4aa28bb0": {
+      "asset": "motor/8ba5975c4aa28bb0",
+      "model": "Bajaj Pulsar NS160",
+      "author": "Sijawd",
+      "source": "https://commons.wikimedia.org/wiki/File:BAJAJ_Pulsar_NS160.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "motor/489412c2381d9967": {
+      "asset": "motor/489412c2381d9967",
+      "model": "Bajaj Pulsar 180",
+      "author": "Ritinkar Malakar",
+      "source": "https://commons.wikimedia.org/wiki/File:Bajaj_Pulsar_180_2010_model.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "motor/1bb713b0757fd7f9": {
+      "asset": "motor/1bb713b0757fd7f9",
+      "model": "Bajaj Pulsar 220",
+      "author": "Chriswarrzz",
+      "source": "https://commons.wikimedia.org/wiki/File:Pulsar_220.jpg",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "motor/8d75476f1a56abea": {
+      "asset": "motor/8d75476f1a56abea",
+      "model": "Bajaj Super",
+      "author": "পাপৰি বৰা",
+      "source": "https://commons.wikimedia.org/wiki/File:Bajaj_Super_Scooter.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "motor/9d0d8f2a80ff32b9": {
+      "asset": "motor/9d0d8f2a80ff32b9",
+      "model": "Benelli Tornado TNT 250",
+      "author": "M.rJirapat",
+      "source": "https://commons.wikimedia.org/wiki/File:Benelli_Tornado_TNT_250_in_Thailand_01.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "motor/2c8e095c28b74f97": {
+      "asset": "motor/2c8e095c28b74f97",
+      "model": "BMW G 310 GS",
+      "author": "Wikisympathisant",
+      "source": "https://commons.wikimedia.org/wiki/File:BMW_G310_GS_2023-08.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "motor/c6b94348fca68178": {
+      "asset": "motor/c6b94348fca68178",
+      "model": "Harley-Davidson Street 750",
+      "author": "Ryan Urlacher from USA",
+      "source": "https://commons.wikimedia.org/wiki/File:2014_Harley-Davidson_Street_750_front.jpg",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0"
+    },
+    "motor/b40ede5a92ba2e49": {
+      "asset": "motor/b40ede5a92ba2e49",
+      "model": "Harley-Davidson Street Bob",
+      "author": "GunnerVV",
+      "source": "https://commons.wikimedia.org/wiki/File:Harley-Davidson_Street_Bob_2007.jpg",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0"
+    },
+    "motor/10fec598f29b3bc0": {
+      "asset": "motor/10fec598f29b3bc0",
+      "model": "Hero Honda CBZ",
+      "author": "Sonachalam 2k Ramalingame",
+      "source": "https://commons.wikimedia.org/wiki/File:Hero_Honda_CBZ_1999.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "motor/dc4d0fcdcc77b10d": {
+      "asset": "motor/dc4d0fcdcc77b10d",
+      "model": "Hero Honda CBZ Xtreme",
+      "author": "Sonachalam 2k Ramalingame",
+      "source": "https://commons.wikimedia.org/wiki/File:Hero_Honda_CBZ_Xtreme_2007_Model_black.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "motor/72c813f3f0cbea0c": {
+      "asset": "motor/72c813f3f0cbea0c",
+      "model": "Hero Honda CD 100",
+      "author": "Abhiedava",
+      "source": "https://commons.wikimedia.org/wiki/File:1985_CD_100.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "motor/96d2c93af03165f0": {
+      "asset": "motor/96d2c93af03165f0",
+      "model": "Hero Honda Hunk",
+      "author": "Sonachalam 2k Ramalingame",
+      "source": "https://commons.wikimedia.org/wiki/File:Hero_Honda_Hunk_2007_Model.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "motor/b519812afe7fee4e": {
+      "asset": "motor/b519812afe7fee4e",
+      "model": "Hero Ignitor",
+      "author": "Yashank",
+      "source": "https://commons.wikimedia.org/wiki/File:IMAG3968.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "motor/ba3b52ed5f42b36b": {
+      "asset": "motor/ba3b52ed5f42b36b",
+      "model": "Hero Honda Karizma",
+      "author": "Sonachalam 2k Ramalingame",
+      "source": "https://commons.wikimedia.org/wiki/File:Hero_Honda_Karizma_2003_225cc.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "motor/d4b8b2c000d5f2e4": {
+      "asset": "motor/d4b8b2c000d5f2e4",
+      "model": "Hero Honda Pleasure",
+      "author": "David Brossard; cropped by Physikusin",
+      "source": "https://commons.wikimedia.org/wiki/File:Hero_Honda_Pleasure_(side_view).jpg",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
+    },
+    "motor/30aaa29015c43e66": {
+      "asset": "motor/30aaa29015c43e66",
+      "model": "Hero Splendor Pro",
+      "author": "Sonachalam 2k Ramalingame",
+      "source": "https://commons.wikimedia.org/wiki/File:Hero_Splendor_Pro_2011_(Same_Hero_Honda_Splendor_Pro_Model,_name_is_rebadged.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "motor/d7105e640e3c9046": {
+      "asset": "motor/d7105e640e3c9046",
+      "model": "Hero Honda Splendor",
+      "author": "Larry Tomlinson",
+      "source": "https://commons.wikimedia.org/wiki/File:Hero_Honda_Splendor_2007.jpg",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0"
+    },
+    "motor/8f0c97c03cbad8a1": {
+      "asset": "motor/8f0c97c03cbad8a1",
+      "model": "Hero Splendor Plus",
+      "author": "Gpkp",
+      "source": "https://commons.wikimedia.org/wiki/File:Hero_Splendor%2B,_Bangalore_(2025).jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "motor/4705b5fcd3368c52": {
+      "asset": "motor/4705b5fcd3368c52",
+      "model": "Hero Splendor iSmart 100",
+      "author": "Sonachalam 2k Ramalingame",
+      "source": "https://commons.wikimedia.org/wiki/File:Hero_Splendor_ISMART_100cc_2014.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "motor/913b4024227c1d29": {
+      "asset": "motor/913b4024227c1d29",
+      "model": "Hero XPulse 200",
+      "author": "Crazyranga",
+      "source": "https://commons.wikimedia.org/wiki/File:Hero_Xpulse_200_2021_model.png",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "motor/19a7750d54fa2f48": {
+      "asset": "motor/19a7750d54fa2f48",
+      "model": "Honda Aviator",
+      "author": "Punith331994",
+      "source": "https://commons.wikimedia.org/wiki/File:Honda_Aviator.jpg",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "motor/01b76a8685e1c46a": {
+      "asset": "motor/01b76a8685e1c46a",
+      "model": "Honda Activa i",
+      "author": "StickShiftxlr813",
+      "source": "https://commons.wikimedia.org/wiki/File:Activa_i.jpg",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0"
+    },
+    "motor/bb10d12db7136550": {
+      "asset": "motor/bb10d12db7136550",
+      "model": "Hero Honda Achiever",
+      "author": "Pj24 at the English Wikipedia",
+      "source": "https://commons.wikimedia.org/wiki/File:2006_Hero_Honda_Achiever_1.JPG",
+      "license": "CC BY-SA 3.0",
+      "license_url": "http://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    "motor/5c65f17d0d810fe8": {
+      "asset": "motor/5c65f17d0d810fe8",
+      "model": "Hero Honda Passion",
+      "author": "Herbert Spencer",
+      "source": "https://commons.wikimedia.org/wiki/File:Hero_Honda_Passion.jpg",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
+    },
+    "motor/5b78a80abb570d7c": {
+      "asset": "motor/5b78a80abb570d7c",
+      "model": "Honda CB Hornet 160R",
+      "author": "Biswarup Ganguly",
+      "source": "https://commons.wikimedia.org/wiki/File:2017_Honda_CB_Hornet_160R_-_Howrah_20170610103542.jpg",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0"
+    },
+    "motor/e84d6c0b2cb9392c": {
+      "asset": "motor/e84d6c0b2cb9392c",
+      "model": "Honda CB Trigger",
+      "author": "AntanO",
+      "source": "https://commons.wikimedia.org/wiki/File:Honda_CB_Trigger.JPG",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "motor/a1f591b8d924063c": {
+      "asset": "motor/a1f591b8d924063c",
+      "model": "Honda CB Twister",
+      "author": "Glesce",
+      "source": "https://commons.wikimedia.org/wiki/File:Cb110.jpg",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "motor/0a783e29d62e37f6": {
+      "asset": "motor/0a783e29d62e37f6",
+      "model": "Honda Navi",
+      "author": "RL GNZLZ",
+      "source": "https://commons.wikimedia.org/wiki/File:Honda_Navi_100.jpg",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
+    },
+    "motor/1bf652c053348e4b": {
+      "asset": "motor/1bf652c053348e4b",
+      "model": "Honda Shine",
+      "author": "Perumalnadar",
+      "source": "https://commons.wikimedia.org/wiki/File:Honda_Shine.JPG",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    },
+    "motor/e7140b52597786e1": {
+      "asset": "motor/e7140b52597786e1",
+      "model": "Honda Unicorn",
+      "author": "Jonathan Cumini",
+      "source": "https://commons.wikimedia.org/wiki/File:Honda_Unicorn_(Space_Grey).jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "motor/ad146e29856fc722": {
+      "asset": "motor/ad146e29856fc722",
+      "model": "Honda CBR150R",
+      "author": "Vrx01",
+      "source": "https://commons.wikimedia.org/wiki/File:CBR150R_from_Penang_Malaysia.JPG",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0"
+    },
+    "motor/b6da48d80cb1c6ef": {
+      "asset": "motor/b6da48d80cb1c6ef",
+      "model": "Honda CBR250R",
+      "author": "Douglas Paul Perkins",
+      "source": "https://commons.wikimedia.org/wiki/File:Honda_CBR250R_2011_right.jpg",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0"
+    },
+    "motor/2a8295f004489bf3": {
+      "asset": "motor/2a8295f004489bf3",
+      "model": "Hyosung GT250R",
+      "author": "Qwerty242/juanelo",
+      "source": "https://commons.wikimedia.org/wiki/File:Hyosung_GT250R.jpg",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "motor/1a5c8e380f5bdae8": {
+      "asset": "motor/1a5c8e380f5bdae8",
+      "model": "KTM 200 Duke",
+      "author": "Subjekt666",
+      "source": "https://commons.wikimedia.org/wiki/File:2020_Duke_200.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "motor/0f9c518853201b26": {
+      "asset": "motor/0f9c518853201b26",
+      "model": "KTM 390 Duke",
+      "author": "28pg",
+      "source": "https://commons.wikimedia.org/wiki/File:Ktm_duke_390.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "motor/2a42b61ddeb33380": {
+      "asset": "motor/2a42b61ddeb33380",
+      "model": "Kawasaki Ninja 250R",
+      "author": "HKFumi",
+      "source": "https://commons.wikimedia.org/wiki/File:2009_Kawasaki_Ninja_250R_Black.jpg",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "motor/94342ef942f17f4d": {
+      "asset": "motor/94342ef942f17f4d",
+      "model": "Kawasaki Ninja 650",
+      "author": "Tokumeigakarinoaoshima",
+      "source": "https://commons.wikimedia.org/wiki/File:Kawasaki_Ninja650.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "motor/a40e33221786010b": {
+      "asset": "motor/a40e33221786010b",
+      "model": "Royal Enfield Continental GT 2014",
+      "author": "Thgrube",
+      "source": "https://commons.wikimedia.org/wiki/File:Eine_Continental_GT_Bj._2014.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "motor/21f5e633f5498bbf": {
+      "asset": "motor/21f5e633f5498bbf",
+      "model": "Royal Enfield Himalayan",
+      "author": "Ashley Pomeroy",
+      "source": "https://commons.wikimedia.org/wiki/File:Royal_Enfield_Himalyana_DB2K5445.jpg",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    },
+    "motor/b147ab3a9bb5389d": {
+      "asset": "motor/b147ab3a9bb5389d",
+      "model": "Royal Enfield Interceptor 650",
+      "author": "AxelKing",
+      "source": "https://commons.wikimedia.org/wiki/File:Royal_Enfield_650_02.jpeg",
+      "license": "CC BY-SA 3.0 de",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en"
+    },
+    "motor/09a520c29ceca070": {
+      "asset": "motor/09a520c29ceca070",
+      "model": "Royal Enfield Thunderbird 500",
+      "author": "Irrigator",
+      "source": "https://commons.wikimedia.org/wiki/File:Thunderbird350.jpg",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "motor/2dff29e04239ea3c": {
+      "asset": "motor/2dff29e04239ea3c",
+      "model": "Suzuki Gixxer",
+      "author": "Tokumeigakarinoaoshima",
+      "source": "https://commons.wikimedia.org/wiki/File:Osaka_Motor_Show_2015_(136)_-_Suzuki_GIXXER.JPG",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "motor/f6efbee2ccf0789f": {
+      "asset": "motor/f6efbee2ccf0789f",
+      "model": "Suzuki Let's 5",
+      "author": "Dave Brown",
+      "source": "https://commons.wikimedia.org/wiki/File:Suzuki_Let%27s_5_in_tokyo_motorcycle_show_2008.jpg",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
+    },
+    "motor/c30d3485150d20f0": {
+      "asset": "motor/c30d3485150d20f0",
+      "model": "TVS Jupiter",
+      "author": "ADITYA MOTORIDE",
+      "source": "https://commons.wikimedia.org/wiki/File:TVS_Jupiter.jpg",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0"
+    },
+    "motor/e2d993a4b37df484": {
+      "asset": "motor/e2d993a4b37df484",
+      "model": "TVS Scooty Streak",
+      "author": "Girish Gopi",
+      "source": "https://commons.wikimedia.org/wiki/File:TVS_Scooty_Streak.jpg",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
+    },
+    "motor/01b42e5ef7eaab7e": {
+      "asset": "motor/01b42e5ef7eaab7e",
+      "model": "Yamaha FZ16",
+      "author": "Rikita",
+      "source": "https://commons.wikimedia.org/wiki/File:Yamaha_FZ16.jpg",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "motor/b6d70f08593fd23c": {
+      "asset": "motor/b6d70f08593fd23c",
+      "model": "TVS Wego",
+      "author": "Jairodz",
+      "source": "https://commons.wikimedia.org/wiki/File:TVS_Wego.jpg",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0"
+    },
+    "motor/18b87648861f7084": {
+      "asset": "motor/18b87648861f7084",
+      "model": "Yamaha Gladiator",
+      "author": "Atulalex at en.wikipedia",
+      "source": "https://commons.wikimedia.org/wiki/File:Yamaha_Gladiator_JA_Type_2007.jpg",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    "motor/c786b551d6ae401a": {
+      "asset": "motor/c786b551d6ae401a",
+      "model": "Yamaha SZ X",
+      "author": "Saleeshkumar2000",
+      "source": "https://commons.wikimedia.org/wiki/File:Yamaha_SZ_X.jpg",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    "motor/71de51f5e7162682": {
+      "asset": "motor/71de51f5e7162682",
+      "model": "Yamaha RX135",
+      "author": "Tsivakrishna",
+      "source": "https://commons.wikimedia.org/wiki/File:Rx135.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "motor/bcd09525a6667823": {
+      "asset": "motor/bcd09525a6667823",
+      "model": "Yamaha YBR125",
+      "author": "Nevilleg",
+      "source": "https://commons.wikimedia.org/wiki/File:Yamaha_YBR125_(Fuel_Injection_-_EU_Spec).JPG",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    "motor/a0a66d8aa7b14704": {
+      "asset": "motor/a0a66d8aa7b14704",
+      "model": "Bajaj CT 110",
+      "author": "M15s09",
+      "source": "https://commons.wikimedia.org/w/index.php?curid=93855352",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "motor/2c7499213e286535": {
+      "asset": "motor/2c7499213e286535",
+      "model": "Bajaj Pulsar 150",
+      "author": "Philanthropist 1",
+      "source": "https://commons.wikimedia.org/w/index.php?curid=13360791",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    "motor/2e49b9c2fbf5353d": {
+      "asset": "motor/2e49b9c2fbf5353d",
+      "model": "Hero HF 100",
+      "author": "LeopardLakya",
+      "source": "https://commons.wikimedia.org/w/index.php?curid=155017059",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "motor/6931b7f087d2d3cc": {
+      "asset": "motor/6931b7f087d2d3cc",
+      "model": "Hero Maestro",
+      "author": "indiancarsbikes",
+      "source": "https://www.flickr.com/photos/130746645@N08/15676600414",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/"
+    },
+    "motor/a13a3e38e91d88a2": {
+      "asset": "motor/a13a3e38e91d88a2",
+      "model": "Hero Passion Pro",
+      "author": "User:GOPALGADHWAL",
+      "source": "https://commons.wikimedia.org/w/index.php?curid=33072714",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    "motor/6a8403ee86cf77a8": {
+      "asset": "motor/6a8403ee86cf77a8",
+      "model": "Hero Super Splendor",
+      "author": "Hero MotoCorp",
+      "source": "https://commons.wikimedia.org/w/index.php?curid=141082996",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "motor/5e93d190409a32ce": {
+      "asset": "motor/5e93d190409a32ce",
+      "model": "Mahindra Rodeo RZ",
+      "author": "indiancarsbikes",
+      "source": "https://www.flickr.com/photos/130746645@N08/16298156742",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/"
+    },
+    "motor/f57fdaa97bdc41cb": {
+      "asset": "motor/f57fdaa97bdc41cb",
+      "model": "Suzuki Access 125",
+      "author": "Pooja0709",
+      "source": "https://commons.wikimedia.org/w/index.php?curid=72410531",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "motor/a7aa6df2f40e7412": {
+      "asset": "motor/a7aa6df2f40e7412",
+      "model": "Suzuki Gixxer SF 250",
+      "author": "オーバードライブ83",
+      "source": "https://commons.wikimedia.org/w/index.php?curid=115367567",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "motor/2d6d86fd20e232e3": {
+      "asset": "motor/2d6d86fd20e232e3",
+      "model": "TVS Apache RTR 200 4V",
+      "author": "Crazyranga",
+      "source": "https://commons.wikimedia.org/w/index.php?curid=108091017",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "motor/12457a03aa5459cd": {
+      "asset": "motor/12457a03aa5459cd",
+      "model": "UM Renegade 200",
+      "author": "RL GNZLZ",
+      "source": "https://www.flickr.com/photos/37691369@N08/21817982720",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/"
+    },
+    "motor/417ff159725ddbcd": {
+      "asset": "motor/417ff159725ddbcd",
+      "model": "Yamaha FZ-S",
+      "author": "aalien",
+      "source": "https://www.flickr.com/photos/11451426@N00/8235012674",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/"
+    },
+    "motor/3ba4a887ab6cd426": {
+      "asset": "motor/3ba4a887ab6cd426",
+      "model": "TVS Star City",
+      "author": "User:Adityamadhav83",
+      "source": "https://commons.wikimedia.org/w/index.php?curid=30437532",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    "motor/ae2600f231a22ca9": {
+      "asset": "motor/ae2600f231a22ca9",
+      "model": "Jawa 42",
+      "author": "Sir Tragedy",
+      "source": "https://commons.wikimedia.org/wiki/File:Jawa_42_bike_-_Classic_Legends.jpg",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    },
+    "motor/863c4453f9669f74": {
+      "asset": "motor/863c4453f9669f74",
+      "model": "KTM RC 200",
+      "author": "Kabu Sawsaw",
+      "source": "https://commons.wikimedia.org/wiki/File:KTM_RC_200.jpg",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0"
+    },
+    "motor/f1f185f3755bd1fc": {
+      "asset": "motor/f1f185f3755bd1fc",
+      "model": "Royal Enfield Bullet 350",
+      "author": "I, Theexperthand",
+      "source": "https://commons.wikimedia.org/wiki/File:Royal_Enfield_Bullet_STD_350.JPG",
+      "license": "CC BY-SA 3.0",
+      "license_url": "http://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    "motor/f8c2197008becc42": {
+      "asset": "motor/f8c2197008becc42",
+      "model": "KTM RC 390",
+      "author": "Dennis Bratland",
+      "source": "https://commons.wikimedia.org/wiki/File:2015_KTM_RC390_right.JPG",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "motor/5b3165fb190cfcc6": {
+      "asset": "motor/5b3165fb190cfcc6",
+      "model": "Mahindra Mojo UT 300",
+      "author": "Dominic400",
+      "source": "https://commons.wikimedia.org/wiki/File:Mahindra_Mojo_UT_300_-_Blue.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "motor/1dd078fb11fca49f": {
+      "asset": "motor/1dd078fb11fca49f",
+      "model": "Royal Enfield Classic 500",
+      "author": "axxter99",
+      "source": "https://commons.wikimedia.org/wiki/File:Royal_Enfield_Classic_500.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "motor/699722853ec12c42": {
+      "asset": "motor/699722853ec12c42",
+      "model": "Royal Enfield Classic Desert Storm",
+      "author": "Fabbikerdan",
+      "source": "https://commons.wikimedia.org/wiki/File:STRATFORD-DesertStorm-4.jpg",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "motor/dba210430cc4d853": {
+      "asset": "motor/dba210430cc4d853",
+      "model": "Royal Enfield Classic Signals 350",
+      "author": "Luca Boldrini",
+      "source": "https://commons.wikimedia.org/wiki/File:Royal_Enfield_Classic_Signals_350.jpg",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0"
+    },
+    "motor/fb540d2732c9f6c6": {
+      "asset": "motor/fb540d2732c9f6c6",
+      "model": "Royal Enfield Continental GT 650",
+      "author": "Cjp24",
+      "source": "https://commons.wikimedia.org/wiki/File:Royal_Enfield_Continental_GT_650_(1).jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "motor/6e553fa8fb0c751d": {
+      "asset": "motor/6e553fa8fb0c751d",
+      "model": "Royal Enfield Bullet Electra 350",
+      "author": "Pinakpani",
+      "source": "https://commons.wikimedia.org/wiki/File:Royal_Enfield_Bullet_Electra_350,_pure_black_model_01.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "motor/39ec50a8a8830c13": {
+      "asset": "motor/39ec50a8a8830c13",
+      "model": "Royal Enfield Bullet Machismo",
+      "author": "V Malik",
+      "source": "https://commons.wikimedia.org/wiki/File:Royal_Enfield_Bullet_Machismo.jpg",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
+    },
+    "motor/bc1c0a4d91e4771c": {
+      "asset": "motor/bc1c0a4d91e4771c",
+      "model": "Suzuki GSX-S750",
+      "author": "ShunyaIshiwatari",
+      "source": "https://commons.wikimedia.org/wiki/File:Suzuki_GSX-S750.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "motor/a8ce438025956f88": {
+      "asset": "motor/a8ce438025956f88",
+      "model": "TVS Apache RTR 160 4V",
+      "author": "Ganesh Mohan T",
+      "source": "https://commons.wikimedia.org/wiki/File:TVS_Apache_RTR_160_4V.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "motor/61d3b9b30392529d": {
+      "asset": "motor/61d3b9b30392529d",
+      "model": "TVS Apache RTR 180",
+      "author": "Anand7954",
+      "source": "https://commons.wikimedia.org/wiki/File:TVS_Apache_RTR_180_1st_gen_(2008-2012).jpg",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "motor/0b9f651b28e17840": {
+      "asset": "motor/0b9f651b28e17840",
+      "model": "TVS Apache RR 310",
+      "author": "Kawasaki ninja 400",
+      "source": "https://commons.wikimedia.org/wiki/File:2025_TVS_Apache_RR_310.jpg",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    },
+    "motor/e82c3164588da507": {
+      "asset": "motor/e82c3164588da507",
+      "model": "TVS Radeon",
+      "author": "Ganesh Mohan T",
+      "source": "https://commons.wikimedia.org/wiki/File:TVS_Radeon_01.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "motor/7726008a37a58b6b": {
+      "asset": "motor/7726008a37a58b6b",
+      "model": "Vespa LX 125",
+      "author": "Khaosaming",
+      "source": "https://commons.wikimedia.org/wiki/File:Piaggio_Vespa_LX125_2006.JPG",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "motor/e8875c1e1728746c": {
+      "asset": "motor/e8875c1e1728746c",
+      "model": "Yamaha Fascino",
+      "author": "Jegadeeswaran nataran",
+      "source": "https://commons.wikimedia.org/wiki/File:Yamaha_fascino_%E0%AE%AF%E0%AE%AE%E0%AE%95%E0%AE%BE_%E0%AE%AA%E0%AF%87%E0%AE%9A%E0%AE%BF%E0%AE%A9%E0%AF%8B_%E0%AE%B5%E0%AE%BE%E0%AE%95%E0%AE%A9%E0%AE%AE%E0%AF%8D.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "motor/3187dd5043a355bf": {
+      "asset": "motor/3187dd5043a355bf",
+      "model": "Yamaha Fazer 150",
+      "author": "Abesam at English Wikipedia",
+      "source": "https://commons.wikimedia.org/wiki/File:Yamaha_Fazer_150_2011-Midnightblack.jpg",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "motor/6e37f7980fbc90db": {
+      "asset": "motor/6e37f7980fbc90db",
+      "model": "Yamaha Saluto 125",
+      "author": "Rainmaker47",
+      "source": "https://commons.wikimedia.org/wiki/File:2015_Yamaha_YC125-4_Saluto.JPG",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "motor/283a468b2d6a0a4b": {
+      "asset": "motor/283a468b2d6a0a4b",
+      "model": "Yamaha YZF-R3",
+      "author": "Dennis Bratland",
+      "source": "https://commons.wikimedia.org/wiki/File:2015_Yamaha_YZF-R3_right.JPG",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "motor/91f0d46e4e60ba60": {
+      "asset": "motor/91f0d46e4e60ba60",
+      "model": "Royal Enfield Bullet 500",
+      "author": "Axxter99",
+      "source": "https://commons.wikimedia.org/wiki/File:Royal_Enfield_Bullet_500,_Cape_Town.jpg",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "motor/1f04cd94c77fc0e3": {
+      "asset": "motor/1f04cd94c77fc0e3",
+      "model": "KTM 125 Duke",
+      "author": "Priwo",
+      "source": "https://commons.wikimedia.org/wiki/File:KTM-Duke-125-02_w-more-quiet-backgrund.jpg",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    },
+    "motor/81b434d7769034fc": {
+      "asset": "motor/81b434d7769034fc",
+      "model": "Kawasaki Ninja 300",
+      "author": "DestinationFearFan",
+      "source": "https://commons.wikimedia.org/wiki/File:2014_Kawasaki_Ninja_300.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "motor/db119c58fc90dc99": {
+      "asset": "motor/db119c58fc90dc99",
+      "model": "Yamaha YZF-R15",
+      "author": "Rainmaker47",
+      "source": "https://commons.wikimedia.org/wiki/File:2014_Yamaha_YZF-R15.JPG",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "motor/e5d691ea2519bfe7": {
+      "asset": "motor/e5d691ea2519bfe7",
+      "model": "Yamaha YZF-R15 V3",
+      "author": "Akshayanil919",
+      "source": "https://commons.wikimedia.org/wiki/File:Yamaha_R15_V3.0.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "motor/5e7144149b4272ab": {
+      "asset": "motor/5e7144149b4272ab",
+      "model": "Honda Activa 3G",
+      "author": "Rajesh13045",
+      "source": "https://commons.wikimedia.org/wiki/File:Honda_Activa_3G_Model_2015.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "motor/969763fc6c45dc2b": {
+      "asset": "motor/969763fc6c45dc2b",
+      "model": "Honda CB Unicorn Dazzler",
+      "author": "Sajidkalamm",
+      "source": "https://commons.wikimedia.org/wiki/File:CB_UNICORN_DAZZLER.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "motor/5673cbb350857099": {
+      "asset": "motor/5673cbb350857099",
+      "model": "Honda Activa",
+      "author": "Aash Gates",
+      "source": "https://commons.wikimedia.org/wiki/File:Gold_Metallic_Honda_Activa.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "motor/f28d7f6de822aec3": {
+      "asset": "motor/f28d7f6de822aec3",
+      "model": "Royal Enfield Thunderbird 350",
+      "author": "CBJINSHAI",
+      "source": "https://commons.wikimedia.org/wiki/File:Royal_Enfield_Thunderbird_Older_Model.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "motor/fbff9ee3d1a68445": {
+      "asset": "motor/fbff9ee3d1a68445",
+      "model": "TVS XL100",
+      "author": "sharky1005",
+      "source": "https://commons.wikimedia.org/wiki/File:TVS_XL100_motorbike.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  }
+}

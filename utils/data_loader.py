@@ -2,7 +2,7 @@ from pathlib import Path
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-OWNER_LABELS = {"1st owner": "Pemilik pertama", "2nd owner": "Pemilik kedua", "3rd owner": "Pemilik ketiga", "4th owner & above": "Pemilik keempat atau lebih"}
+OWNER_LABELS = {"1st owner": "Pemilik pertama", "2nd owner": "Pemilik kedua", "3rd owner": "Pemilik ketiga", "4th owner": "Pemilik keempat", "4th owner & above": "Pemilik keempat atau lebih"}
 
 def load_data(path=None):
     data = pd.read_csv(path or ROOT / "BIKE_DETAILS.csv")
@@ -16,6 +16,7 @@ def load_data(path=None):
     data = data[(data.selling_price > 0) & (data.km_driven >= 0) & (data.year >= 1900) & (data.year % 1 == 0)].copy()
     data.loc[data.ex_showroom_price <= 0, "ex_showroom_price"] = float("nan")
     data["brand"] = data.name.str.split().str[0]
+    data.loc[data.name.str.match(r"(?i)^activa\b", na=False), "brand"] = "Honda"
     data.loc[data.name.str.startswith("Royal Enfield", na=False), "brand"] = "Royal Enfield"
     data.loc[data.name.str.startswith("Hero Honda", na=False), "brand"] = "Hero Honda"
     data["owner_label"] = data.owner.map(OWNER_LABELS).fillna("Tidak tersedia")
@@ -36,5 +37,6 @@ def filter_data(data, brand, budget, years, km, owner, query="", showroom=None):
     if owner != "Semua kepemilikan":
         mask &= data.owner_label.eq(owner)
     for word in query.strip().split():
-        mask &= data.name.str.contains(word, case=False, regex=False, na=False)
+        mask &= (data.name.str.contains(word, case=False, regex=False, na=False)
+                 | data.brand.str.contains(word, case=False, regex=False, na=False))
     return data.loc[mask].copy()
