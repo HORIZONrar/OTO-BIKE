@@ -28,6 +28,20 @@ def money(value, rate=None):
     prefix = "Rp" if rate is not None else "INR "
     return prefix + f"{value * (rate if rate is not None else 1):,.0f}".replace(",", ".")
 
+
+def comparable_bikes(data, name, year, km):
+    def model_key(names):
+        return (names.str.casefold().str.split().str.join(" ")
+                .str.replace(r"^activa\b", "honda activa", regex=True))
+
+    names = model_key(data["name"])
+    target = model_key(pd.Series([name])).iat[0]
+    matches = data.loc[names.eq(target)].drop_duplicates(
+        ["year", "km_driven", "selling_price", "seller_type", "owner"]
+    )
+    return (matches.assign(year_gap=(matches.year - year).abs(), km_gap=(matches.km_driven - km).abs())
+            .sort_values(["year_gap", "km_gap"], kind="stable").head(3))
+
 def filter_data(data, brand, budget, years, km, owner, query="", showroom=None):
     mask = (data.selling_price <= budget) & data.year.between(*years) & (data.km_driven <= km)
     if showroom is not None:

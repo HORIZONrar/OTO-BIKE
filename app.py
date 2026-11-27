@@ -4,7 +4,7 @@ from urllib.parse import urlencode
 import re
 import pandas as pd
 import streamlit as st
-from utils.data_loader import load_data, filter_data, money
+from utils.data_loader import comparable_bikes, load_data, filter_data, money
 from utils.styles import CSS
 from utils.predictor import PriceImputer, predict
 from utils.saw import PROFILES, rank_bikes
@@ -69,7 +69,7 @@ with st.container(key="nav"):
 
 # The source dataset uses the original project's INR assumption.
 rate = 180
-n4.button("Prediksi harga", on_click=navigate, args=("Prediksi harga",), width="stretch", type="primary" if st.session_state.view == "Prediksi harga" else "secondary")
+n4.button("Jual motor", on_click=navigate, args=("Prediksi harga",), width="stretch", type="primary" if st.session_state.view == "Prediksi harga" else "secondary")
 
 
 def parse_number(digits):
@@ -265,13 +265,14 @@ elif view == "Panduan membeli":
     done = sum(st.session_state.inspection.values())
     st.progress(done / 4, text=f"{done} dari 4 pemeriksaan ditandai selesai")
 elif view == "Prediksi harga":
-    st.title("Prediksi harga jual")
+    st.title("Taksir harga jual motormu")
     from sklearn import __version__ as sklearn_version
     if sklearn_version != "1.6.1":
         st.error(f"Model memakai scikit-learn 1.6.1. Aplikasi ini sedang memakai {sklearn_version}.")
         st.info("Di Windows, jalankan Jalankan-OtoBike.cmd dari folder proyek untuk membuka aplikasi dengan lingkungan yang sesuai.")
         st.stop()
-    st.write("Pilih model motor dan isi kondisi unit untuk memperkirakan harga jualnya.")
+    st.write("Isi data motormu untuk melihat estimasi harga, mengecek motor pembanding, dan menyiapkan draf iklan.")
+    st.caption("Perhitungan memakai data historis India dan kurs simulasi Rp180 per INR. Harga pasar di daerahmu bisa berbeda.")
     with st.form("prediction"):
         name = st.selectbox("Model motor", sorted(df.name.unique()))
         l, r = st.columns(2)
@@ -279,16 +280,22 @@ elif view == "Prediksi harga":
         km_input = r.text_input("Jarak tempuh (km)", value="30.000", max_chars=16)
         owners = dict(zip(df.owner, df.owner_label))
         owner = l.selectbox("Kepemilikan", list(owners), format_func=owners.get)
-        seller = r.selectbox("Jenis penjual", sorted(df.seller_type.unique()),
+        seller_types = sorted(df.seller_type.dropna().unique(), key=lambda s: (s != "Individual", s))
+        seller = r.selectbox("Jenis penjual", seller_types,
             format_func=lambda x: {"Individual":"Perorangan", "Dealer":"Dealer"}.get(x,x))
         new_price = st.text_input("Harga baru (opsional)", placeholder="Rp15.000.000", max_chars=22,
             help="Jika kosong, model memakai median dari data latih.")
+        asking_price = st.text_input("Harga penawaran untuk draf iklan (opsional)", placeholder="Rp8.500.000",
+                                     max_chars=22, help="Isi dengan harga yang ingin kamu pasang.")
         run = st.form_submit_button("Hitung estimasi", type="primary")
     if run:
         km = parse_number(km_input)
         price = parse_rupiah(new_price) if new_price.strip() else None
+        asking = parse_rupiah(asking_price) if asking_price.strip() else None
         if km is None or (new_price.strip() and not price):
             st.error("Periksa kilometer dan harga baru. Gunakan bilangan bulat seperti 30.000 atau Rp15.000.000.")
+        elif asking_price.strip() and not asking:
+            st.error("Isi harga penawaran dengan rupiah bulat lebih dari nol, misalnya Rp8.500.000.")
         else:
             value = predict(name, year, seller, owner, km, price / rate if price else float("nan"))
             if 0 < value < float("inf"):
@@ -296,6 +303,27 @@ elif view == "Prediksi harga":
                 st.caption(f"{name} · Tahun {year} · {km:,} km".replace(",", "."))
             else:
                 st.warning("Model menghasilkan nilai di luar rentang harga yang masuk akal. Periksa kembali data unit.")
-    st.caption("Estimasi memakai Linear Regression pada data historis dan kurs simulasi Rp180 per INR.")
+            st.subheader("Motor pembanding")
+            st.caption("Catatan untuk model yang sama, diurutkan dari tahun terdekat lalu jarak tempuh terdekat.")
+            similar = comparable_bikes(df, name, year, km)
+            seller_labels = {"Individual": "Perorangan", "Dealer": "Dealer"}
+            comparison = pd.DataFrame({
+                "Model": similar.name, "Tahun": similar.year.astype(int).astype(str),
+                "Jarak tempuh": similar.km_driven.map(lambda x: f"{x:,.0f} km".replace(",", ".")),
+                "Kepemilikan": similar.owner_label, "Penjual": similar.seller_type.replace(seller_labels),
+                "Harga tercatat (simulasi)": similar.selling_price.map(lambda x: money(x, rate)),
+            })
+            st.dataframe(comparison, hide_index=True, width="stretch")
+
+            distance = f"{km:,} km".replace(",", ".")
+            offer = money(asking, 1) if asking else "[isi harga penawaran]"
+            draft = (f"Dijual {name.strip()} tahun {year}\n"
+                     f"Jarak tempuh: {distance}\nKepemilikan: {owners[owner]}\n"
+                     f"Jenis penjual: {seller_labels.get(seller, seller)}\nHarga penawaran: {offer}\n"
+                     "Kondisi motor: [isi sesuai kondisi unit]\nLokasi: [isi lokasi]\nKontak: [isi kontak]")
+            st.subheader("Draf iklan")
+            st.text(draft)
+            st.download_button("Unduh draf iklan (.txt)", draft, file_name="draf-iklan-motor.txt",
+                               mime="text/plain; charset=utf-8", on_click="ignore")
 
 st.markdown('<footer class="footer"><strong>Oto-Bike</strong><span>Temukan yang pas. Beli dengan lebih yakin.<br>Proyek Data Mining & SPK · Data historis, bukan penawaran pasar saat ini.</span></footer>', unsafe_allow_html=True)
