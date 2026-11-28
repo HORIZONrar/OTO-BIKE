@@ -1,22 +1,34 @@
-from pathlib import Path
 from html import escape
+from pathlib import Path
 from urllib.parse import urlencode
-import re
 import pandas as pd
 import streamlit as st
-from utils.data_loader import comparable_bikes, load_data, filter_data, money
-from utils.styles import CSS
-from utils.predictor import PriceImputer, predict
+
+from utils.components import (
+    BUYING_STEPS, INSPECTION_GROUPS, card_html, comparison_table_html, model_photo, photo_base64,
+)
+from utils.data_loader import (
+    OWNER_LABELS, SELLER_LABELS, comparable_bikes, filter_data, load_data, money, parse_number, parse_rupiah,
+)
+from utils.predictor import PriceImputer, predict  # PriceImputer needed to unpickle model
 from utils.saw import PROFILES, rank_bikes
-from utils.components import card_html, photo_base64, GUIDES, model_photo
+from utils.styles import CSS
 
 st.set_page_config(page_title="Oto-Bike | Temukan motor yang pas", page_icon="🏍️", layout="wide", initial_sidebar_state="collapsed")
 st.markdown(CSS, unsafe_allow_html=True)
+
 ROOT = Path(__file__).resolve().parent
+RATE = 180
+DEFAULT_BUDGET_RP = 25_000_000
+BUDGET_PRESETS = [("≤ 5 jt", "Rp5.000.000"), ("≤ 10 jt", "Rp10.000.000"), ("≤ 15 jt", "Rp15.000.000"), ("Semua", "Semua")]
+KM_PRESETS = [("≤ 15 rb", "15.000"), ("≤ 30 rb", "30.000"), ("≤ 50 rb", "50.000"), ("Semua", "Semua")]
+OWNER_ORDER = ["1st owner", "2nd owner", "3rd owner", "4th owner", "4th owner & above"]
+
 
 @st.cache_data(show_spinner=False)
 def read_data(modified):
     return load_data()
+
 
 try:
     df = read_data((ROOT / "BIKE_DETAILS.csv").stat().st_mtime_ns)
@@ -26,16 +38,15 @@ except (OSError, ValueError) as exc:
     st.error(f"Dataset belum dapat dibaca: {exc}")
     st.stop()
 
+YEAR_BOUNDS = (int(df.year.min()), int(df.year.max()))
 st.session_state.setdefault("view", "Cari motor")
 st.session_state.setdefault("saved", [])
 st.session_state.setdefault("page", 0)
 
+
 def navigate(view):
-    if st.session_state.view == "Cari motor":
-        st.session_state.catalog_order = st.session_state.get("order", "Tahun terbaru")
-        if "priority" in st.session_state:
-            st.session_state.catalog_priority = st.session_state.priority
     st.session_state.view = view
+
 
 def toggle_save(bike_id):
     saved = st.session_state.saved
@@ -46,284 +57,578 @@ def toggle_save(bike_id):
         saved.append(bike_id)
         st.toast("Motor ditambahkan ke Tersimpan.")
 
-def search_changed():
-    st.session_state.search_term = st.session_state.query
+
+def reset_page():
+    st.session_state.page = 0
+
+
+def set_preset(state_key, value):
+    st.session_state[state_key] = value
     st.session_state.page = 0
 
 
 def reset_filters():
-    for key in ["brand", "budget", "years", "km_text", "owner", "query", "search_term", "showroom", "budget_display", "applied"]:
-        st.session_state.pop(key, None)
-    for key in list(st.session_state):
-        if key.startswith("budget_"):
-            del st.session_state[key]
+    st.session_state.query = ""
+    st.session_state.brand_filter = []
+    st.session_state.budget_text = money(DEFAULT_BUDGET_RP, 1)
+    st.session_state.years_filter = YEAR_BOUNDS
+    st.session_state.km_text = "Semua"
+    st.session_state.owner_filter = "Semua kepemilikan"
+    st.session_state.showroom_filter = None
+    st.session_state.seller_filter = "Semua penjual"
+    st.session_state.dedupe_catalog = False
     st.session_state.page = 0
 
-with st.container(key="nav"):
-    logo, n1, n4, n2, n3 = st.columns([4, 1.2, 1.4, 1.6, 1.4])
-    logo.markdown('<div class="brand">Oto<span>-Bike</span></div>', unsafe_allow_html=True)
-    n1.button("Cari motor", on_click=navigate, args=("Cari motor",), width="stretch", type="primary" if st.session_state.view == "Cari motor" else "secondary")
-    n2.button("Panduan membeli", on_click=navigate, args=("Panduan membeli",), width="stretch", type="primary" if st.session_state.view == "Panduan membeli" else "secondary")
-    n3.button(f"Tersimpan ({len(st.session_state.saved)})", on_click=navigate, args=("Tersimpan",), width="stretch", type="primary" if st.session_state.view == "Tersimpan" else "secondary")
+
+def format_filter_text():
+    raw_budget = st.session_state.get("budget_text", "").strip()
+    if raw_budget.lower() in ("", "semua"):
+        st.session_state.budget_text = "Semua"
+    else:
+        amount = parse_rupiah(raw_budget)
+        if amount is not None and amount > 0:
+            st.session_state.budget_text = money(amount, 1)
+
+    raw_km = st.session_state.get("km_text", "").strip()
+    if raw_km.lower() in ("", "semua"):
+        st.session_state.km_text = "Semua"
+    else:
+        km = parse_number(raw_km)
+        if km is not None and km >= 0:
+            st.session_state.km_text = f"{km:,}".replace(",", ".")
+    st.session_state.page = 0
 
 
-# The source dataset uses the original project's INR assumption.
-rate = 180
-n4.button("Jual motor", on_click=navigate, args=("Prediksi harga",), width="stretch", type="primary" if st.session_state.view == "Prediksi harga" else "secondary")
+def parse_optional_limit(text, parser, allow_zero=False):
+    cleaned = text.strip().lower()
+    if cleaned in ("", "semua"):
+        return None, True
+    val = parser(text)
+    valid = val is not None and (val >= 0 if allow_zero else val > 0)
+    return (val if valid else None), valid
 
 
-def parse_number(digits):
-    digits = digits.strip()
-    if not re.fullmatch(r"[0-9]+|[0-9]{1,3}(?:\.[0-9]{3})+", digits):
-        return None
-    return int(digits.replace(".", ""))
+def preset_buttons(caption, presets, active_val, valid, key_prefix, state_key, parser):
+    st.caption(caption)
+    for row in (presets[:2], presets[2:]):
+        for col, (label, val) in zip(st.columns(2, gap="small"), row):
+            target = None if val == "Semua" else parser(val)
+            is_active = valid and active_val == target
+            col.button(
+                label, key=f"{key_prefix}_{label}", on_click=set_preset, args=(state_key, val),
+                width="stretch", type="primary" if is_active else "secondary",
+            )
 
 
-def parse_rupiah(text):
-    return parse_number(text.strip().removeprefix("Rp"))
+def render_nav():
+    saved_count = len(st.session_state.saved)
+    with st.container(key="nav"):
+        logo, n1, n2, n3, n4 = st.columns([3.4, 1.25, 1.25, 1.5, 1.45], vertical_alignment="center")
+        logo.markdown(
+            '<div class="brand"><div class="brand-name">Oto<span>-Bike</span></div>'
+            '<div class="brand-sub">Katalog, SPK SAW & taksir harga motor bekas</div></div>',
+            unsafe_allow_html=True,
+        )
+        nav_items = [
+            (n1, "Cari motor", "Cari motor", ":material/directions_bike:"),
+            (n2, "Jual motor", "Jual motor", ":material/sell:"),
+            (n3, "Panduan membeli", "Panduan membeli", ":material/fact_check:"),
+            (n4, f"Tersimpan ({saved_count})", "Tersimpan", ":material/bookmark:"),
+        ]
+        for col, label, target, icon in nav_items:
+            col.button(
+                label, icon=icon, on_click=navigate, args=(target,), width="stretch",
+                type="primary" if st.session_state.view == target else "secondary",
+            )
 
 
-def format_filter_inputs():
-    amount = parse_rupiah(st.session_state.budget_text)
-    if amount is not None:
-        st.session_state.budget_text = money(amount, 1)
-    km = parse_number(st.session_state.km_text)
-    if km is not None:
-        st.session_state.km_text = f"{km:,}".replace(",", ".")
-
-
-def jump_to_page():
-    st.session_state.page = st.session_state.page_number - 1
-
-
-def guide():
-    with st.container(key="guide"):
-        st.markdown("## Motor yang cocok baru langkah awal.")
-        st.caption("Sebelum memakai tabunganmu, periksa kondisi motornya — bukan hanya harganya.")
-        for column, (title, detail) in zip(st.columns(3), GUIDES):
-            column.markdown(f'<div class="guide-card"><h3>{title}</h3><p>{detail}</p></div>', unsafe_allow_html=True)
-
-def cards(data, prefix, budget=None):
+def render_cards(data, prefix, budget=None, show_saw=False, start_rank=1):
     for offset in range(0, len(data), 3):
-        for column, (_, row) in zip(st.columns(3, gap="medium"), data.iloc[offset:offset + 3].iterrows()):
-            with column, st.container(key=f"card_{prefix}_{row.id}"):
-                st.markdown(card_html(row, rate, budget), unsafe_allow_html=True)
+        batch = data.iloc[offset : offset + 3]
+        for col, (idx_pos, (_, row)) in zip(st.columns(3, gap="medium"), enumerate(batch.iterrows())):
+            rank = start_rank + offset + idx_pos if show_saw else None
+            saw_score = float(row["skor_saw"]) if show_saw and "skor_saw" in row else None
+            with col, st.container(key=f"card_{prefix}_{row.id}"):
+                st.markdown(card_html(row, RATE, budget, rank=rank, saw_score=saw_score), unsafe_allow_html=True)
                 saved = row.id in st.session_state.saved
-                st.button("Hapus dari tersimpan" if saved else "Simpan untuk dibandingkan", icon=":material/bookmark_added:" if saved else ":material/bookmark_add:", key=f"save_{prefix}_{row.id}", on_click=toggle_save, args=(row.id,), width="stretch")
+                st.button(
+                    "Tersimpan (klik untuk hapus)" if saved else "Simpan ke perbandingan",
+                    icon=":material/bookmark_added:" if saved else ":material/bookmark_add:",
+                    key=f"save_{prefix}_{row.id}", on_click=toggle_save, args=(row.id,), width="stretch",
+                )
                 with st.expander("Detail catatan"):
+                    avg_km = round(row.km_driven / max(1, 2026 - int(row.year)))
+                    st.write(
+                        f"**Penjual:** {SELLER_LABELS.get(row.seller_type, row.seller_type)} · "
+                        f"**Rata-rata pakai:** {avg_km:,} km/tahun".replace(",", ".")
+                    )
+                    if pd.isna(row.ex_showroom_price):
+                        st.caption("Harga baru (ex-showroom) tidak tercatat pada dataset untuk unit ini.")
+                    else:
+                        st.caption("Harga baru mengacu pada ex-showroom pada dataset asli.")
+                    st.caption(f"Baris sumber CSV: {int(row.id) + 2}. Cocokkan odometer dengan kondisi fisik dan riwayat servis.")
+
                     photo, photo_label = model_photo(row["name"])
                     if photo:
-                        st.caption(f"Motor pada foto: {photo['model']}.")
-                        st.caption(f"Foto oleh [{photo['author']}]({photo['source']}) · "
-                                   f"[{photo['license']}]({photo['license_url']}). "
-                                   "Ukuran foto disesuaikan untuk katalog.")
-                    if photo_label != "Foto referensi model":
+                        st.caption(
+                            f"Foto ({photo_label.lower()}): {photo['model']} — "
+                            f"[{photo['author']}]({photo['source']}) · [{photo['license']}]({photo['license_url']})"
+                        )
+                    if photo_label != "Foto model":
                         if photo and photo.get("reference_url"):
                             st.caption(f"[Lihat {row['name'].strip()} di situs rujukan]({photo['reference_url']})")
                         else:
                             search = urlencode({"tbm": "isch", "q": f"{row['name'].strip()} {int(row.year)} India"})
                             st.caption(f"[Cari foto varian dan tahun ini](https://www.google.com/search?{search})")
-                    st.caption("Cocokkan angka odometer dengan riwayat perawatan saat memeriksa unit.")
-                    st.write(f"Penjual: {row.seller_type}")
-                    st.caption(f"Baris sumber CSV: {int(row.id) + 2}. Harga baru adalah ex-showroom, bukan harga pembelian pemilik sebelumnya.")
-                    if pd.isna(row.ex_showroom_price):
-                        st.caption("Harga ex-showroom tidak tercatat dalam dataset.")
 
-view = st.session_state.view
-if view == "Cari motor":
+
+def show_catalog():
     hero_photo, _ = model_photo("Royal Enfield Thunderbird 350")
-    st.markdown(f"""
-    <section class="intro">
-      <div class="intro-copy">
-        <h1>Ke kampus setiap hari.<br>Pilih motor yang pas.</h1>
-        <p>Temukan motor bekas sesuai bujetmu. Bandingkan harga, tahun, dan jarak tempuh sebelum membeli.</p>
-        <a class="budget-link" href="#temukan-motor-yang-pas">Cari motor ↓</a>
-      </div>
-      <figure><img src="data:image/jpeg;base64,{photo_base64(hero_photo['asset'])}" alt="{escape(hero_photo['model'])}">
-        <figcaption style="position:absolute;bottom:.5rem;right:.5rem;background:#fffffff0;padding:.15rem .5rem;border-radius:.5rem;font-size:.72rem">
-          Foto <a href="{escape(hero_photo['source'])}">{escape(hero_photo['author'])}</a> ·
-          <a href="{escape(hero_photo['license_url'])}">{escape(hero_photo['license'])}</a> · ukuran disesuaikan
-        </figcaption></figure>
-    </section>""", unsafe_allow_html=True)
+    st.markdown(
+        f"""
+        <section class="intro">
+          <div class="intro-copy">
+            <h1>Ke kampus setiap hari.<br>Pilih motor yang pas.</h1>
+            <p>Bandingkan motor bekas berdasarkan bujet, tahun, kilometer, atau peringkat SPK SAW sebelum survei langsung.</p>
+            <div class="intro-stats">
+              <span>{len(df):,} unit terdata</span>
+              <span>{df.brand.nunique()} merek</span>
+              <span>{money(df.selling_price.min(), RATE)} – {money(df.selling_price.max(), RATE)}</span>
+            </div>
+            <a class="budget-link" href="#temukan-motor-yang-pas">Jelajahi katalog ↓</a>
+          </div>
+          <figure>
+            <img src="data:image/jpeg;base64,{photo_base64(hero_photo['asset'])}" alt="{escape(hero_photo['model'])}">
+            <figcaption class="hero-credit">
+              Foto <a href="{escape(hero_photo['source'])}" target="_blank" rel="noopener noreferrer">{escape(hero_photo['author'])}</a> ·
+              <a href="{escape(hero_photo['license_url'])}" target="_blank" rel="noopener noreferrer">{escape(hero_photo['license'])}</a>
+            </figcaption>
+          </figure>
+        </section>
+        """,
+        unsafe_allow_html=True,
+    )
+
     st.markdown("## Temukan motor yang pas")
-    left, right = st.columns([1, 3.25], gap="medium")
-    default = dict(brand="Semua merek", budget=25_000_000 / rate, years=(int(df.year.min()), int(df.year.max())), km=int(df.km_driven.max()), owner="Semua kepemilikan", query="", showroom=None)
-    form_defaults = st.session_state.get("applied", default)
-    st.session_state.setdefault("query", st.session_state.get("search_term", form_defaults.get("query", "")))
-    query = st.text_input("Cari nama atau merek motor", key="query", placeholder="Misalnya Honda Dio atau Yamaha",
-                          icon=":material/search:", on_change=search_changed)
-    with left:
-        with st.form("filters"):
-            st.markdown("### Kriteriamu")
-            showroom_choices = [None] + [amount / rate for amount in (5_000_000, 10_000_000, 15_000_000, 25_000_000, 50_000_000)]
-            showroom = st.selectbox("Harga baru (ex-showroom)", showroom_choices,
-                index=showroom_choices.index(form_defaults.get("showroom")) if form_defaults.get("showroom") in showroom_choices else 0,
-                format_func=lambda x: "Semua harga" if x is None else "Maks. " + money(x, rate), key="showroom")
-            if default["years"][0] < default["years"][1]:
-                years = st.slider("Tahun", *default["years"], value=form_defaults["years"], key="years")
-            else:
-                years = default["years"]
-            st.session_state.setdefault("budget_text", money(form_defaults["budget"], rate))
-            budget_text = st.text_input("Bujet maksimum",
-                key="budget_text", max_chars=22, placeholder="Rp25.000.000")
-            budget_rp = parse_rupiah(budget_text)
-            if budget_rp is None:
-                st.error("Masukkan rupiah bulat, misalnya Rp8.500.000 atau 8500000.")
-            owners = ["Semua kepemilikan"] + sorted(df.owner_label.unique())
-            owner = st.selectbox("Kepemilikan", owners, index=owners.index(form_defaults["owner"]), key="owner")
-            st.session_state.setdefault("km_text", f'{form_defaults["km"]:,}'.replace(",", "."))
-            km_text = st.text_input("Jarak tempuh maksimum (km)", key="km_text", max_chars=20)
-            km = parse_number(km_text)
-            if km is None:
-                st.error("Masukkan kilometer bulat, misalnya 30.000 atau 30000.")
-            brands = ["Semua merek"] + sorted(df.brand.unique())
-            brand = st.selectbox("Merek", brands, index=brands.index(form_defaults["brand"]), key="brand")
-            submitted = st.form_submit_button("Perbarui hasil", type="primary", width="stretch", on_click=format_filter_inputs)
-        st.button("Atur ulang filter", on_click=reset_filters, width="stretch")
-    if submitted and budget_rp is not None and km is not None:
-        budget = budget_rp / rate
-        st.session_state.applied = dict(brand=brand, budget=budget, years=years, km=km, owner=owner, query=query, showroom=showroom)
-        st.session_state.page = 0
-    active = {**st.session_state.get("applied", default), "query": query}
-    filtered = filter_data(df, **active)
+    for key, val in (
+        ("query", ""), ("brand_filter", []), ("budget_text", money(DEFAULT_BUDGET_RP, 1)),
+        ("years_filter", YEAR_BOUNDS), ("km_text", "Semua"), ("owner_filter", "Semua kepemilikan"),
+        ("showroom_filter", None), ("seller_filter", "Semua penjual"), ("dedupe_catalog", False), ("page_size", 9),
+    ):
+        st.session_state.setdefault(key, val)
+
+    left, right = st.columns([1.05, 3.15], gap="medium")
+
+    with left, st.container(key="filters_panel"):
+        st.markdown("### Filter kriteria")
+        selected_brands = st.multiselect("Merek", sorted(df.brand.unique()), key="brand_filter", placeholder="Semua merek", on_change=reset_page)
+
+        cur_budget, budget_ok = parse_optional_limit(st.session_state.budget_text, parse_rupiah)
+        preset_buttons("Bujet maksimum", BUDGET_PRESETS, cur_budget, budget_ok, "bp", "budget_text", parse_rupiah)
+        budget_text = st.text_input("Bujet custom (mis. 12jt / Rp12.500.000 / Semua)", key="budget_text", max_chars=24, on_change=format_filter_text)
+        budget_rp, budget_valid = parse_optional_limit(budget_text, parse_rupiah)
+        if not budget_valid:
+            st.error("Format bujet belum sesuai. Contoh: `15jt`, `Rp15.000.000`, atau `Semua`.")
+
+        years = st.slider("Rentang tahun", *YEAR_BOUNDS, key="years_filter", on_change=reset_page) if YEAR_BOUNDS[0] < YEAR_BOUNDS[1] else YEAR_BOUNDS
+
+        cur_km, km_ok = parse_optional_limit(st.session_state.km_text, parse_number, allow_zero=True)
+        preset_buttons("Jarak tempuh maksimum", KM_PRESETS, cur_km, km_ok, "kp", "km_text", parse_number)
+        km_text = st.text_input("Batas km custom (mis. 30rb / 30.000 / Semua)", key="km_text", max_chars=20, on_change=format_filter_text)
+        km_limit, km_valid = parse_optional_limit(km_text, parse_number, allow_zero=True)
+        if not km_valid:
+            st.error("Format kilometer belum sesuai. Contoh: `30rb`, `30.000`, atau `Semua`.")
+
+        present_owners = set(df.owner.unique())
+        owners = ["Semua kepemilikan"] + [OWNER_LABELS[k] for k in OWNER_ORDER if k in present_owners]
+        owner = st.selectbox("Kepemilikan", owners, key="owner_filter", on_change=reset_page)
+
+        with st.expander("Filter lanjutan"):
+            showroom_choices = [None] + [amount / RATE for amount in (5_000_000, 10_000_000, 15_000_000, 25_000_000, 50_000_000)]
+            showroom = st.selectbox(
+                "Harga baru (ex-showroom)", showroom_choices,
+                format_func=lambda x: "Semua harga" if x is None else "Maks. " + money(x, RATE),
+                key="showroom_filter", on_change=reset_page,
+            )
+            seller = st.selectbox("Jenis penjual", ["Semua penjual", "Perorangan", "Dealer"], key="seller_filter", on_change=reset_page)
+            dedupe = st.checkbox(
+                "Sembunyikan listing duplikat identik", key="dedupe_catalog", on_change=reset_page,
+                help="Menyaring baris yang memiliki model, harga, tahun, km, dan kepemilikan sama persis.",
+            )
+
+        st.button("Atur ulang semua filter", on_click=reset_filters, width="stretch")
+
     with right:
-        st.caption("Harga dalam rupiah simulasi · Keterangan foto dan sumber tersedia di detail setiap kartu.")
-        title, ordering = st.columns([1.3, 1])
-        chips = []
-        if active.get("query", "").strip():
-            chips.append('Pencarian: ' + active["query"])
-        if active["brand"] != default["brand"]:
-            chips.append(active["brand"])
-        if active.get("showroom") is not None:
-            chips.append("Harga baru maks. " + money(active["showroom"], rate))
-        if active["budget"] != default["budget"]:
-            chips.append("Maks. " + money(active["budget"], rate))
-        if active["years"] != default["years"]:
-            chips.append(f'{active["years"][0]}–{active["years"][1]}')
-        if active["km"] != default["km"]:
-            chips.append(f'Maks. {active["km"]:,} km'.replace(",", "."))
-        if active["owner"] != default["owner"]:
-            chips.append(active["owner"])
-        if chips:
-            st.markdown('<div class="filter-chips">' + ''.join(f'<span>{escape(c)}</span>' for c in chips) + '</div>', unsafe_allow_html=True)
-        st.session_state.setdefault("order", st.session_state.get("catalog_order", "Tahun terbaru"))
-        order = ordering.selectbox("Urutkan hasil", ["Tahun terbaru", "Harga terendah", "Jarak terendah", "Sesuai prioritas saya"], label_visibility="visible", key="order", on_change=lambda: st.session_state.update(page=0))
+        search_col, sort_col, size_col = st.columns([1.8, 1.25, 0.75], gap="small")
+        query = search_col.text_input(
+            "Cari model atau merek", key="query", placeholder="Misalnya Honda Dio, Classic 350, atau Yamaha",
+            icon=":material/search:", on_change=reset_page,
+        )
+        order = sort_col.selectbox(
+            "Urutkan hasil", ["Tahun terbaru", "Harga terendah", "Jarak terendah", "Sesuai prioritas saya"],
+            key="order", on_change=reset_page,
+        )
+        page_size = size_col.selectbox("Per halaman", [6, 9, 12], key="page_size", on_change=reset_page)
+
+        custom_weights = None
+        profile = "Seimbang"
         if order == "Sesuai prioritas saya":
-            st.session_state.setdefault("priority", st.session_state.get("catalog_priority", "Seimbang"))
-            profile = st.selectbox("Prioritas rekomendasi", list(PROFILES), key="priority",
-                on_change=lambda: st.session_state.update(page=0))
-            filtered = rank_bikes(filtered, profile)
+            prio_col, info_col = st.columns([1.2, 2], vertical_alignment="bottom")
+            profile = prio_col.selectbox("Prioritas SAW", list(PROFILES) + ["Atur bobot sendiri"], key="priority", on_change=reset_page)
+            if profile == "Atur bobot sendiri":
+                with st.expander("Sesuaikan bobot kriteria SAW", expanded=True):
+                    w1, w2, w3, w4 = st.columns(4)
+                    wp = w1.slider("Harga", 0, 10, 4, key="w_price", on_change=reset_page)
+                    wy = w2.slider("Tahun muda", 0, 10, 3, key="w_year", on_change=reset_page)
+                    wk = w3.slider("KM rendah", 0, 10, 2, key="w_km", on_change=reset_page)
+                    wo = w4.slider("Pemilik sedikit", 0, 10, 1, key="w_owner", on_change=reset_page)
+                    custom_weights = (wp, wy, wk, wo)
+                    total_w = sum(custom_weights)
+                    if total_w > 0:
+                        info_col.caption(
+                            f"Bobot aktif: Harga {wp/total_w:.0%} · Usia {wy/total_w:.0%} · "
+                            f"KM {wk/total_w:.0%} · Pemilik {wo/total_w:.0%}"
+                        )
+                    else:
+                        info_col.caption("Semua bobot nol — memakai profil Seimbang.")
+            else:
+                wp, wy, wk, wo = PROFILES[profile]
+                info_col.caption(f"Bobot SAW ({profile}): Harga {wp:.0%} · Usia {wy:.0%} · KM {wk:.0%} · Pemilik {wo:.0%}")
+
+        budget_inr = budget_rp / RATE if budget_rp is not None else None
+        filtered = filter_data(
+            df, brand=selected_brands, budget=budget_inr, years=years,
+            km=km_limit, owner=owner, query=query, showroom=showroom, seller=seller,
+        )
+        if dedupe and order != "Sesuai prioritas saya":
+            filtered = filtered.drop_duplicates(["name", "selling_price", "year", "km_driven", "owner"])
+
+        if order == "Sesuai prioritas saya":
+            filtered = rank_bikes(filtered, "Seimbang" if profile == "Atur bobot sendiri" else profile, weights=custom_weights)
         else:
-            column, ascending = {"Tahun terbaru": ("year", False), "Harga terendah": ("selling_price", True), "Jarak terendah": ("km_driven", True)}[order]
-            filtered = filtered.sort_values([column, "id"], ascending=[ascending, True], kind="stable")
-        title.markdown(f"### {len(filtered):,} motor ditemukan".replace(",", "."))
-        if filtered.empty:
-            st.info("Belum ada motor yang sesuai. Coba nama lain atau longgarkan filter.")
-            st.button("Kembali ke pencarian awal", on_click=reset_filters)
-        else:
-            title.caption(f"Harga mulai {money(filtered.selling_price.min(), rate)} · Tahun {int(filtered.year.min())}–{int(filtered.year.max())}")
-            pages = (len(filtered) + 2) // 3
-            st.session_state.page = min(st.session_state.page, pages - 1)
-            page = st.session_state.page
-            cards(filtered.iloc[page * 3:(page + 1) * 3], "search", active["budget"])
-            prev, info, nxt = st.columns([1, 2, 1], vertical_alignment="bottom")
-            prev.button("Sebelumnya", disabled=page == 0, on_click=lambda: st.session_state.update(page=st.session_state.page - 1), width="stretch")
-            st.session_state.page_number = page + 1
-            info.number_input(f"Nomor halaman (1–{pages})", min_value=1, max_value=pages,
-                              step=1, key="page_number", on_change=jump_to_page,
-                              disabled=pages == 1, help="Ketik nomor tujuan lalu tekan Enter.")
-            nxt.button("Berikutnya", disabled=page == pages - 1, on_click=lambda: st.session_state.update(page=st.session_state.page + 1), width="stretch")
+            col_name, asc = {"Tahun terbaru": ("year", False), "Harga terendah": ("selling_price", True), "Jarak terendah": ("km_driven", True)}[order]
+            filtered = filtered.sort_values([col_name, "id"], ascending=[asc, True], kind="stable")
+
+        chips = []
+        if query.strip():
+            chips.append(f"Cari: {query.strip()}")
+        if selected_brands:
+            chips.append("Merek: " + ", ".join(selected_brands))
+        if budget_rp is not None:
+            chips.append(f"Bujet ≤ {money(budget_rp, 1)}")
+        if years != YEAR_BOUNDS:
+            chips.append(f"Tahun {years[0]}–{years[1]}")
+        if km_limit is not None:
+            chips.append(f"KM ≤ {km_limit:,}".replace(",", "."))
+        if owner != "Semua kepemilikan":
+            chips.append(owner)
+        if showroom is not None:
+            chips.append("Harga baru ≤ " + money(showroom, RATE))
+        if seller != "Semua penjual":
+            chips.append(f"Penjual: {seller}")
+
+        head_left, head_right = st.columns([2.2, 1], vertical_alignment="center")
+        head_left.markdown(f"### {len(filtered):,} motor ditemukan".replace(",", "."))
+        if not filtered.empty:
+            head_left.caption(
+                f"Rentang {money(filtered.selling_price.min(), RATE)} – {money(filtered.selling_price.max(), RATE)} · "
+                f"Tahun {int(filtered.year.min())}–{int(filtered.year.max())} · Kurs simulasi Rp{RATE}/INR"
+            )
+        if chips:
+            head_right.button("Bersihkan filter", on_click=reset_filters, width="stretch")
+            st.markdown('<div class="filter-chips">' + "".join(f"<span>{escape(c)}</span>" for c in chips) + "</div>", unsafe_allow_html=True)
+
         if st.session_state.saved:
-            st.button(f"Bandingkan pilihan tersimpan ({len(st.session_state.saved)})", on_click=navigate, args=("Tersimpan",))
-elif view == "Tersimpan":
-    st.title("Pilihan yang ingin kamu kenali.")
-    st.caption("Tersimpan selama sesi ini. Bandingkan sampai tiga motor berdasarkan catatan dataset.")
+            s_count = len(st.session_state.saved)
+            bar_l, bar_r = st.columns([2.5, 1.1], vertical_alignment="center")
+            bar_l.markdown(
+                f'<div class="save-bar"><strong>{s_count} motor tersimpan</strong>'
+                f'<span>{"Siap dibandingkan berdampingan" if s_count >= 2 else "Simpan 1 motor lagi untuk membandingkan"}</span></div>',
+                unsafe_allow_html=True,
+            )
+            bar_r.button(
+                "Buka perbandingan →", on_click=navigate, args=("Tersimpan",),
+                type="primary" if s_count >= 2 else "secondary", width="stretch",
+            )
+
+        if filtered.empty:
+            st.info("Belum ada motor yang cocok dengan kombinasi filter saat ini. Coba longgarkan bujet, jarak tempuh, atau kata kunci.")
+            st.button("Reset ke semua rekomendasi", on_click=reset_filters, type="primary")
+        else:
+            pages = (len(filtered) + page_size - 1) // page_size
+            st.session_state.page = max(0, min(st.session_state.page, pages - 1))
+            page = st.session_state.page
+            start, end = page * page_size, min((page + 1) * page_size, len(filtered))
+            st.caption(f"Menampilkan {start + 1}–{end} dari {len(filtered):,} motor".replace(",", "."))
+            render_cards(filtered.iloc[start:end], "search", budget_inr, show_saw=(order == "Sesuai prioritas saya"), start_rank=start + 1)
+
+            prev, info, nxt = st.columns([1, 2, 1], vertical_alignment="bottom")
+            prev.button("← Sebelumnya", disabled=page == 0, on_click=lambda: st.session_state.update(page=st.session_state.page - 1), width="stretch")
+            if pages == 1:
+                info.markdown('<div class="page-single">Halaman 1 dari 1</div>', unsafe_allow_html=True)
+            else:
+                st.session_state.page_number = page + 1
+                info.number_input(
+                    f"Halaman (1–{pages})", min_value=1, max_value=pages, step=1,
+                    key="page_number", on_change=lambda: st.session_state.update(page=st.session_state.page_number - 1),
+                )
+            nxt.button("Berikutnya →", disabled=page == pages - 1, on_click=lambda: st.session_state.update(page=st.session_state.page + 1), width="stretch")
+
+
+def show_saved():
+    st.title("Motor tersimpan & perbandingan")
+    st.caption("Bandingkan hingga tiga motor secara berdampingan. Nilai terbaik pada tiap baris ditandai otomatis.")
     saved = df[df.id.isin(st.session_state.saved)]
+
     if saved.empty:
-        st.info("Belum ada motor tersimpan. Simpan motor dari hasil pencarian untuk membandingkannya di sini.")
-        st.button("Jelajahi motor", on_click=navigate, args=("Cari motor",), type="primary")
-    else:
-        labels = {row.id: f"{row['name']} · {int(row.year)} · baris {int(row.id) + 2}" for _, row in saved.iterrows()}
-        selected = st.multiselect("Pilih motor untuk dibandingkan", saved.id.tolist(), default=saved.id.tolist()[:3], format_func=lambda value: labels[value], max_selections=3)
-        if selected:
-            comparison = saved.set_index("id").loc[selected]
-            table = {}
-            for index, row in comparison.iterrows():
-                table[labels[index]] = {"Harga jual": money(row.selling_price, rate), "Harga baru (ex-showroom)": money(row.ex_showroom_price, rate), "Tahun": str(int(row.year)), "Jarak tempuh": f"{int(row.km_driven):,} km".replace(",", "."), "Kepemilikan": row.owner_label}
-            st.dataframe(table, width="stretch")
-            st.download_button("Unduh perbandingan CSV", pd.DataFrame(table).to_csv().encode("utf-8-sig"), file_name="oto-bike-perbandingan.csv", mime="text/csv")
-        cards(saved, "saved")
-elif view == "Panduan membeli":
-    st.title("Beli dengan lebih yakin.")
-    guide()
-    st.subheader("Catatan saat melihat unit")
-    st.session_state.setdefault("inspection", {})
-    def remember_check(i):
-        st.session_state.inspection[i] = st.session_state[f"check_{i}"]
-    for i, item in enumerate(["Periksa identitas kendaraan dan dokumennya", "Minta riwayat servis dan kecelakaan", "Cek mesin dingin, rem, ban, lampu, dan kebocoran", "Ajak mekanik dan siapkan anggaran servis awal"]):
-        st.checkbox(item, value=st.session_state.inspection.get(i, False), key=f"check_{i}", on_change=remember_check, args=(i,))
-    done = sum(st.session_state.inspection.values())
-    st.progress(done / 4, text=f"{done} dari 4 pemeriksaan ditandai selesai")
-elif view == "Prediksi harga":
+        st.info("Belum ada motor yang disimpan. Klik 'Simpan ke perbandingan' pada kartu di katalog.")
+        st.button("Jelajahi katalog motor", on_click=navigate, args=("Cari motor",), type="primary")
+        return
+
+    top_l, top_r = st.columns([3, 1], vertical_alignment="bottom")
+    labels = {row.id: f"{row['name']} · {int(row.year)} · {money(row.selling_price, RATE)}" for _, row in saved.iterrows()}
+    selected = top_l.multiselect(
+        "Pilih hingga 3 motor untuk dibandingkan", saved.id.tolist(),
+        default=saved.id.tolist()[:3], format_func=lambda val: labels[val], max_selections=3,
+    )
+    if top_r.button("Kosongkan semua", width="stretch"):
+        st.session_state.saved = []
+        st.toast("Semua motor tersimpan dihapus.")
+        st.rerun()
+
+    if selected:
+        comparison = saved.set_index("id").loc[selected].copy()
+        comparison["id"] = comparison.index
+        ranked = rank_bikes(comparison, "Seimbang")
+        saw_scores = {row.id: float(row.skor_saw) for _, row in ranked.iterrows()}
+        st.markdown(comparison_table_html(comparison, RATE, saw_scores=saw_scores), unsafe_allow_html=True)
+
+        export_df = pd.DataFrame({
+            "Model": comparison["name"],
+            "Merek": comparison["brand"],
+            "Tahun": comparison["year"].astype(int),
+            "Harga jual (simulasi)": comparison["selling_price"].map(lambda x: money(x, RATE)),
+            "Harga baru (ex-showroom)": comparison["ex_showroom_price"].map(lambda x: money(x, RATE)),
+            "Jarak tempuh": comparison["km_driven"].map(lambda x: f"{int(x):,} km".replace(",", ".")),
+            "Kepemilikan": comparison["owner_label"],
+            "Penjual": comparison["seller_type"].replace(SELLER_LABELS),
+            "Skor SAW (Seimbang)": comparison["id"].map(lambda i: round(saw_scores.get(i, 0), 3)),
+        })
+        act_l, act_r = st.columns([1.4, 2.6])
+        act_l.download_button(
+            "Unduh perbandingan (.csv)", export_df.to_csv(index=False).encode("utf-8-sig"),
+            file_name="oto-bike-perbandingan.csv", mime="text/csv", on_click="ignore", width="stretch",
+        )
+        if len(selected) == 1:
+            act_r.info("Simpan minimal 1 motor lagi untuk membandingkan spesifikasi secara berdampingan.")
+
+    st.subheader(f"Semua unit tersimpan ({len(saved)})")
+    render_cards(saved, "saved")
+
+
+def show_guide():
+    st.title("Panduan membeli dengan yakin")
+    st.caption("Langkah praktis sebelum memakai tabunganmu — fokus pada dokumen, kondisi mesin, dan total biaya siap pakai.")
+
+    for offset in range(0, len(BUYING_STEPS), 3):
+        for col, (num, title, detail, tips) in zip(st.columns(3, gap="medium"), BUYING_STEPS[offset : offset + 3]):
+            with col:
+                st.markdown(
+                    f'<div class="guide-card"><div class="guide-num">LANGKAH {num}</div>'
+                    f"<h3>{escape(title)}</h3><p>{escape(detail)}</p></div>",
+                    unsafe_allow_html=True,
+                )
+                with st.expander(f"Tips langkah {num}"):
+                    for tip in tips:
+                        st.markdown(f"• {tip}")
+
+    st.markdown("---")
+    calc_col, check_col = st.columns([1, 1.15], gap="large")
+
+    with calc_col:
+        st.subheader("Kalkulator biaya siap pakai")
+        st.caption("Hitung anggaran bersih di luar harga unit agar tabunganmu tidak mepet.")
+        saved_bikes = df[df.id.isin(st.session_state.saved)]
+        default_unit = 8_500_000
+        if not saved_bikes.empty:
+            choices = ["Isi manual"] + saved_bikes.id.tolist()
+            picked = st.selectbox(
+                "Ambil patokan harga dari Tersimpan (opsional)", choices,
+                format_func=lambda x: x if x == "Isi manual" else (
+                    f"{saved_bikes.loc[saved_bikes.id == x, 'name'].iloc[0]} · "
+                    f"{money(saved_bikes.loc[saved_bikes.id == x, 'selling_price'].iloc[0], RATE)}"
+                ),
+            )
+            if picked != "Isi manual":
+                default_unit = round(float(saved_bikes.loc[saved_bikes.id == picked, "selling_price"].iloc[0]) * RATE)
+
+        with st.container(key="cost_calc"):
+            unit_price = st.number_input("Harga beli motor (Rp)", min_value=0, value=default_unit, step=250_000)
+            c1, c2 = st.columns(2)
+            admin_cost = c1.number_input("Balik nama & pajak (Rp)", min_value=0, value=350_000, step=50_000)
+            service_cost = c2.number_input("Servis awal & ganti oli (Rp)", min_value=0, value=300_000, step=50_000)
+            gear_cost = st.number_input("Helm & perlengkapan (Rp)", min_value=0, value=250_000, step=50_000)
+            extras = admin_cost + service_cost + gear_cost
+            st.metric("Total anggaran disarankan", money(unit_price + extras, 1))
+            if unit_price > 0:
+                st.caption(f"Biaya tambahan di luar unit: {money(extras, 1)} (~{extras / unit_price:.1%} dari harga motor).")
+
+    with check_col:
+        st.subheader("Checklist survei unit")
+        st.caption("Centang langsung saat memeriksa unit di lokasi, atau unduh untuk dibawa luring.")
+        st.session_state.setdefault("inspection", {})
+        all_items = [(group, item) for group, items in INSPECTION_GROUPS.items() for item in items]
+
+        idx = 0
+        for g_col, (group_name, items) in zip(st.columns(2, gap="medium"), INSPECTION_GROUPS.items()):
+            g_col.markdown(f"**{group_name}**")
+            for item in items:
+                key = f"check_{idx}"
+                st.session_state.setdefault(key, st.session_state.inspection.get(idx, False))
+                st.session_state.inspection[idx] = g_col.checkbox(item, key=key)
+                idx += 1
+
+        total = len(all_items)
+        done = sum(1 for i in range(total) if st.session_state.inspection.get(i))
+        st.progress(done / total, text=f"{done} dari {total} pemeriksaan selesai ({round(done / total * 100)}%)")
+
+        def clear_checks():
+            for i in range(total):
+                st.session_state.inspection[i] = False
+                st.session_state[f"check_{i}"] = False
+
+        b1, b2 = st.columns(2)
+        b1.button("Reset centang", on_click=clear_checks, width="stretch")
+        checklist_txt = "\n".join(f"[{'x' if st.session_state.inspection.get(i) else ' '}] ({grp}) {itm}" for i, (grp, itm) in enumerate(all_items))
+        b2.download_button(
+            "Unduh checklist (.txt)", checklist_txt, file_name="checklist-survei-motor.txt",
+            mime="text/plain; charset=utf-8", on_click="ignore", width="stretch",
+        )
+
+
+def show_sell():
     st.title("Taksir harga jual motormu")
     from sklearn import __version__ as sklearn_version
     if sklearn_version != "1.6.1":
         st.error(f"Model memakai scikit-learn 1.6.1. Aplikasi ini sedang memakai {sklearn_version}.")
         st.info("Di Windows, jalankan Jalankan-OtoBike.cmd dari folder proyek untuk membuka aplikasi dengan lingkungan yang sesuai.")
         st.stop()
-    st.write("Isi data motormu untuk melihat estimasi harga, mengecek motor pembanding, dan menyiapkan draf iklan.")
-    st.caption("Perhitungan memakai data historis India dan kurs simulasi Rp180 per INR. Harga pasar di daerahmu bisa berbeda.")
-    with st.form("prediction"):
-        name = st.selectbox("Model motor", sorted(df.name.unique()))
-        l, r = st.columns(2)
-        year = l.number_input("Tahun produksi", min_value=int(df.year.min()), max_value=int(df.year.max()), value=int(df.year.median()))
-        km_input = r.text_input("Jarak tempuh (km)", value="30.000", max_chars=16)
-        owners = dict(zip(df.owner, df.owner_label))
-        owner = l.selectbox("Kepemilikan", list(owners), format_func=owners.get)
-        seller_types = sorted(df.seller_type.dropna().unique(), key=lambda s: (s != "Individual", s))
-        seller = r.selectbox("Jenis penjual", seller_types,
-            format_func=lambda x: {"Individual":"Perorangan", "Dealer":"Dealer"}.get(x,x))
-        new_price = st.text_input("Harga baru (opsional)", placeholder="Rp15.000.000", max_chars=22,
-            help="Jika kosong, model memakai median dari data latih.")
-        asking_price = st.text_input("Harga penawaran untuk draf iklan (opsional)", placeholder="Rp8.500.000",
-                                     max_chars=22, help="Isi dengan harga yang ingin kamu pasang.")
-        run = st.form_submit_button("Hitung estimasi", type="primary")
-    if run:
-        km = parse_number(km_input)
-        price = parse_rupiah(new_price) if new_price.strip() else None
-        asking = parse_rupiah(asking_price) if asking_price.strip() else None
-        if km is None or (new_price.strip() and not price):
-            st.error("Periksa kilometer dan harga baru. Gunakan bilangan bulat seperti 30.000 atau Rp15.000.000.")
-        elif asking_price.strip() and not asking:
-            st.error("Isi harga penawaran dengan rupiah bulat lebih dari nol, misalnya Rp8.500.000.")
-        else:
-            value = predict(name, year, seller, owner, km, price / rate if price else float("nan"))
+
+    st.caption("Estimasi memakai Linear Regression pada data historis India dengan kurs simulasi Rp180 per INR.")
+    left, right = st.columns([1.05, 1.2], gap="large")
+    present_owners = set(df.owner.unique())
+    owners_ordered = {k: OWNER_LABELS[k] for k in OWNER_ORDER if k in present_owners}
+
+    with left:
+        model_name = st.selectbox("Model motor", sorted(df.name.unique()), key="sell_model")
+        model_df = df[df.name == model_name]
+        default_year = int(model_df.year.median()) if not model_df.empty else int(df.year.median())
+
+        with st.form("prediction"):
+            l, r = st.columns(2)
+            year = l.number_input("Tahun produksi", min_value=YEAR_BOUNDS[0], max_value=YEAR_BOUNDS[1], value=default_year)
+            km_input = r.text_input("Jarak tempuh (km)", value="30.000", max_chars=16, help="Bisa tulis 30.000 atau 30rb.")
+            owner = l.selectbox("Kepemilikan", list(owners_ordered), format_func=owners_ordered.get)
+            seller_types = sorted(df.seller_type.dropna().unique(), key=lambda s: (s != "Individual", s))
+            seller = r.selectbox("Jenis penjual", seller_types, format_func=lambda x: SELLER_LABELS.get(x, x))
+            new_price = st.text_input(
+                "Harga baru ex-showroom (opsional)", placeholder="Mis. 15jt atau Rp15.000.000", max_chars=24,
+                help="Jika kosong, model memakai median harga baru dari data latih.",
+            )
+            asking_price = st.text_input("Harga penawaran iklan (opsional)", placeholder="Kosongkan untuk memakai hasil estimasi", max_chars=24)
+            run = st.form_submit_button("Hitung estimasi harga", type="primary", width="stretch")
+
+        if run:
+            km = parse_number(km_input)
+            price = parse_rupiah(new_price) if new_price.strip() else None
+            asking = parse_rupiah(asking_price) if asking_price.strip() else None
+            if km is None or km < 0 or (new_price.strip() and (price is None or price <= 0)):
+                st.error("Periksa jarak tempuh dan harga baru. Contoh valid: `30.000` / `30rb` dan `Rp15.000.000` / `15jt`.")
+            elif asking_price.strip() and (asking is None or asking <= 0):
+                st.error("Isi harga penawaran dengan rupiah lebih dari nol, misalnya `Rp8.500.000` atau `8.5jt`.")
+            else:
+                value = predict(model_name, year, seller, owner, km, price / RATE if price else float("nan"))
+                st.session_state["last_prediction"] = dict(
+                    name=model_name, year=int(year), km=int(km), owner=owner,
+                    owner_label=owners_ordered[owner], seller=seller, value=value, asking=asking,
+                )
+
+    with right:
+        preview_photo, _ = model_photo(model_name)
+        thumb_html = f'<img src="data:image/jpeg;base64,{photo_base64(preview_photo["asset"])}" alt="{escape(preview_photo["model"])}">' if preview_photo else ""
+        yr_min, yr_max = int(model_df.year.min()), int(model_df.year.max())
+        yr_text = str(yr_min) if yr_min == yr_max else f"{yr_min}–{yr_max}"
+        hist_summary = f"{len(model_df)} unit tercatat di dataset · Tahun {yr_text} · Median {money(model_df.selling_price.median(), RATE)}"
+        st.markdown(f'<div class="model-preview">{thumb_html}<div><strong>{escape(model_name)}</strong><span>{escape(hist_summary)}</span></div></div>', unsafe_allow_html=True)
+
+        last = st.session_state.get("last_prediction")
+        if last and last["name"] == model_name:
+            value = last["value"]
             if 0 < value < float("inf"):
-                st.metric("Estimasi harga jual", money(value, rate))
-                st.caption(f"{name} · Tahun {year} · {km:,} km".replace(",", "."))
+                median_inr = model_df.selling_price.median()
+                diff_pct = ((value - median_inr) / median_inr * 100) if median_inr > 0 else 0
+                if abs(diff_pct) < 3:
+                    ctx_note = "Selaras dengan median harga model ini di dataset"
+                elif diff_pct > 0:
+                    ctx_note = f"{diff_pct:.0f}% di atas median historis model ini"
+                else:
+                    ctx_note = f"{abs(diff_pct):.0f}% di bawah median historis model ini"
+                km_fmt = f"{last['km']:,}".replace(",", ".")
+                st.markdown(
+                    f"""
+                    <div class="est-card">
+                      <small>Estimasi harga jual · {escape(last['name'])} ({last['year']} · {km_fmt} km)</small>
+                      <div class="est-price">{money(value, RATE)}</div>
+                      <div class="est-sub">Kisaran negosiasi wajar (±10%): {money(value * 0.9, RATE)} – {money(value * 1.1, RATE)}</div>
+                      <div class="est-note">{escape(ctx_note)}</div>
+                    </div>
+                    """,
+                    unsafe_allow_html=True,
+                )
             else:
                 st.warning("Model menghasilkan nilai di luar rentang harga yang masuk akal. Periksa kembali data unit.")
-            st.subheader("Motor pembanding")
-            st.caption("Catatan untuk model yang sama, diurutkan dari tahun terdekat lalu jarak tempuh terdekat.")
-            similar = comparable_bikes(df, name, year, km)
-            seller_labels = {"Individual": "Perorangan", "Dealer": "Dealer"}
+
+            st.subheader("Motor pembanding di dataset")
+            similar = comparable_bikes(df, last["name"], last["year"], last["km"])
             comparison = pd.DataFrame({
-                "Model": similar.name, "Tahun": similar.year.astype(int).astype(str),
+                "Model": similar.name,
+                "Tahun": similar.year.astype(int).astype(str),
                 "Jarak tempuh": similar.km_driven.map(lambda x: f"{x:,.0f} km".replace(",", ".")),
-                "Kepemilikan": similar.owner_label, "Penjual": similar.seller_type.replace(seller_labels),
-                "Harga tercatat (simulasi)": similar.selling_price.map(lambda x: money(x, rate)),
+                "Kepemilikan": similar.owner_label,
+                "Penjual": similar.seller_type.replace(SELLER_LABELS),
+                "Harga tercatat": similar.selling_price.map(lambda x: money(x, RATE)),
             })
             st.dataframe(comparison, hide_index=True, width="stretch")
 
-            distance = f"{km:,} km".replace(",", ".")
-            offer = money(asking, 1) if asking else "[isi harga penawaran]"
-            draft = (f"Dijual {name.strip()} tahun {year}\n"
-                     f"Jarak tempuh: {distance}\nKepemilikan: {owners[owner]}\n"
-                     f"Jenis penjual: {seller_labels.get(seller, seller)}\nHarga penawaran: {offer}\n"
-                     "Kondisi motor: [isi sesuai kondisi unit]\nLokasi: [isi lokasi]\nKontak: [isi kontak]")
-            st.subheader("Draf iklan")
-            st.text(draft)
-            st.download_button("Unduh draf iklan (.txt)", draft, file_name="draf-iklan-motor.txt",
-                               mime="text/plain; charset=utf-8", on_click="ignore")
+            distance = f"{last['km']:,} km".replace(",", ".")
+            if last["asking"]:
+                offer = money(last["asking"], 1)
+            elif 0 < value < float("inf"):
+                offer = money(round(value * RATE / 100_000) * 100_000, 1)
+            else:
+                offer = "[isi harga penawaran]"
 
-st.markdown('<footer class="footer"><strong>Oto-Bike</strong><span>Temukan yang pas. Beli dengan lebih yakin.<br>Proyek Data Mining & SPK · Data historis, bukan penawaran pasar saat ini.</span></footer>', unsafe_allow_html=True)
+            draft = (
+                f"Dijual {last['name'].strip()} tahun {last['year']}\n"
+                f"Jarak tempuh: {distance}\nKepemilikan: {last['owner_label']}\n"
+                f"Jenis penjual: {SELLER_LABELS.get(last['seller'], last['seller'])}\n"
+                f"Harga penawaran: {offer} (nego wajar)\n"
+                "Kondisi motor: [isi kondisi mesin, ban, pajak STNK/BPKB]\n"
+                "Lokasi: [isi kecamatan/kota]\nKontak: [isi nomor WhatsApp]"
+            )
+            st.subheader("Draf iklan siap salin")
+            st.code(draft, language=None)
+            st.download_button("Unduh draf iklan (.txt)", draft, file_name="draf-iklan-motor.txt", mime="text/plain; charset=utf-8", on_click="ignore")
+        else:
+            st.info("Lengkapi tahun, kilometer, dan kepemilikan di sebelah kiri lalu klik **Hitung estimasi harga**.")
+
+
+render_nav()
+{"Cari motor": show_catalog, "Tersimpan": show_saved, "Panduan membeli": show_guide, "Jual motor": show_sell}[st.session_state.view]()
+
+st.markdown(
+    '<footer class="footer"><strong>Oto-Bike</strong>'
+    '<span>Temukan yang pas. Beli dengan lebih yakin.<br>'
+    "Proyek Data Mining & SPK · Data historis, bukan penawaran pasar saat ini.</span></footer>",
+    unsafe_allow_html=True,
+)

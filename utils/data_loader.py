@@ -1,8 +1,17 @@
 from pathlib import Path
+import re
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-OWNER_LABELS = {"1st owner": "Pemilik pertama", "2nd owner": "Pemilik kedua", "3rd owner": "Pemilik ketiga", "4th owner": "Pemilik keempat", "4th owner & above": "Pemilik keempat atau lebih"}
+OWNER_LABELS = {
+    "1st owner": "Pemilik pertama",
+    "2nd owner": "Pemilik kedua",
+    "3rd owner": "Pemilik ketiga",
+    "4th owner": "Pemilik keempat",
+    "4th owner & above": "Pemilik keempat atau lebih",
+}
+SELLER_LABELS = {"Individual": "Perorangan", "Dealer": "Dealer"}
+
 
 def load_data(path=None):
     data = pd.read_csv(path or ROOT / "BIKE_DETAILS.csv")
@@ -22,11 +31,30 @@ def load_data(path=None):
     data["owner_label"] = data.owner.map(OWNER_LABELS).fillna("Tidak tersedia")
     return data.reset_index(drop=True)
 
+
 def money(value, rate=None):
     if pd.isna(value):
         return "Tidak tersedia"
     prefix = "Rp" if rate is not None else "INR "
     return prefix + f"{value * (rate if rate is not None else 1):,.0f}".replace(",", ".")
+
+
+def parse_number(text):
+    raw = text.strip().lower()
+    if not raw:
+        return None
+    short = re.fullmatch(r"([0-9]+(?:[.,][0-9]+)?)\s*(rb|ribu|jt|juta)", raw)
+    if short:
+        factor = 1_000 if short.group(2) in ("rb", "ribu") else 1_000_000
+        return round(float(short.group(1).replace(",", ".")) * factor)
+    if re.fullmatch(r"[0-9]+|[0-9]{1,3}(?:\.[0-9]{3})+", raw):
+        return int(raw.replace(".", ""))
+    return None
+
+
+def parse_rupiah(text):
+    cleaned = re.sub(r"^(?:rp\.?\s*)", "", text.strip(), flags=re.IGNORECASE)
+    return parse_number(cleaned)
 
 
 def comparable_bikes(data, name, year, km):
@@ -42,14 +70,26 @@ def comparable_bikes(data, name, year, km):
     return (matches.assign(year_gap=(matches.year - year).abs(), km_gap=(matches.km_driven - km).abs())
             .sort_values(["year_gap", "km_gap"], kind="stable").head(3))
 
-def filter_data(data, brand, budget, years, km, owner, query="", showroom=None):
-    mask = (data.selling_price <= budget) & data.year.between(*years) & (data.km_driven <= km)
+
+def filter_data(data, brand, budget, years, km, owner, query="", showroom=None, seller="Semua penjual"):
+    mask = data.year.between(*years)
+    if budget is not None:
+        mask &= data.selling_price <= budget
+    if km is not None:
+        mask &= data.km_driven <= km
     if showroom is not None:
         mask &= data.ex_showroom_price.le(showroom)
-    if brand != "Semua merek":
+    if isinstance(brand, (list, tuple, set)):
+        if brand and "Semua merek" not in brand:
+            mask &= data.brand.isin(brand)
+    elif brand != "Semua merek":
         mask &= data.brand.eq(brand)
     if owner != "Semua kepemilikan":
         mask &= data.owner_label.eq(owner)
+    if seller == "Perorangan":
+        mask &= data.seller_type.eq("Individual")
+    elif seller == "Dealer":
+        mask &= data.seller_type.eq("Dealer")
     for word in query.strip().split():
         mask &= (data.name.str.contains(word, case=False, regex=False, na=False)
                  | data.brand.str.contains(word, case=False, regex=False, na=False))
