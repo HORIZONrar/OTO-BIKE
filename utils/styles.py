@@ -105,7 +105,7 @@ header[data-testid="stHeader"] {
 .util-brand {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   gap: .7rem;
 }
 .util-logo-box {
@@ -153,7 +153,7 @@ header[data-testid="stHeader"] {
 }
 .st-key-nav [data-testid="stHorizontalBlock"] {
   display: grid !important;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: minmax(13rem, 1.65fr) repeat(4, minmax(0, 1fr));
   gap: .55rem;
   align-items: center;
 }
@@ -190,6 +190,13 @@ header[data-testid="stHeader"] {
 }
 
 /* Catalog filters */
+.st-key-catalog_filters {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1rem;
+}
+.st-key-catalog_filters h3 { margin: 0; padding: 0; font-size: 1.08rem; }
 .st-key-catalog_filters label p {
   font-size: .85rem;
   font-weight: 650;
@@ -213,27 +220,31 @@ header[data-testid="stHeader"] {
   color: #FFFDF7 !important;
 }
 
-/* Hero Section (Landing) */
-.st-key-hero_cta_row {
-  margin-top: .35rem;
+/* Catalog introduction */
+.catalog-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: stretch;
+  background: var(--deep);
+  border-radius: 16px;
+  overflow: hidden;
+  margin: .55rem 0 1rem;
 }
 .hero-copy-box {
-  padding: .4rem .25rem .4rem 0;
+  align-self: center;
+  padding: clamp(1.35rem, 3.5vw, 3rem);
 }
-.hero-title {
-  color: var(--forest);
-  font-size: clamp(2.15rem, 4.4vw, 3.9rem);
+.stApp .catalog-hero h1.hero-title {
+  color: var(--on-dark);
+  font-size: clamp(2rem, 3.5vw, 3.25rem);
   font-weight: 750;
   letter-spacing: -.045em;
-  line-height: 1.05;
+  line-height: 1.08;
   margin: 0 0 .7rem;
-  max-width: 15ch;
-  text-wrap: balance;
 }
-.stApp .hero-title { line-height: 1.08; }
 
-.hero-desc {
-  color: var(--muted);
+.stApp .catalog-hero p.hero-desc {
+  color: var(--on-dark-muted);
   font-size: .95rem;
   line-height: 1.65;
   max-width: 44ch;
@@ -243,40 +254,52 @@ header[data-testid="stHeader"] {
   display: flex;
   flex-wrap: wrap;
   gap: .5rem;
-  margin-bottom: .85rem;
+  margin-bottom: 1.25rem;
 }
 .hero-metrics span {
-  background: var(--panel);
-  border: 1px solid var(--line);
-  color: var(--forest);
+  background: var(--forest);
+  border: 1px solid #ffffff32;
+  color: var(--on-dark);
   font-size: .76rem;
   font-weight: 650;
   padding: .28rem .7rem;
   border-radius: 999px;
 }
 
-/* Hero Right Stage (Collision-Free Flex Flow inside Organic Backdrop) */
+.stApp .hero-cta {
+  display: inline-block;
+  background: var(--gold);
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  color: var(--ink);
+  font-weight: 750;
+  padding: .68rem 1.15rem;
+  text-decoration: none;
+}
+.stApp .hero-cta:hover { background: var(--gold-hover); }
 .hero-stage {
   margin: 0;
-  background: var(--soft);
-  border: 1px solid var(--line);
-  border-radius: 42px 12px 12px 12px;
-  padding: .65rem;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  background: var(--forest);
 }
 .hero-credit {
-  color: var(--muted);
+  color: var(--on-dark-muted);
   font-size: .74rem;
-  padding: .45rem .3rem 0;
+  padding: .4rem .85rem;
   text-align: right;
 }
+.stApp .catalog-hero .hero-credit a { color: var(--on-dark-muted); }
 .hero-bike-frame {
-  width: 100%;
+  position: relative;
+  min-height: 240px;
 }
 .hero-bike-frame img {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: auto;
+  height: 100%;
   object-fit: contain;
-  border-radius: 34px 6px 6px 6px;
   display: block;
 }
 
@@ -980,10 +1003,7 @@ a:focus-visible, button:focus-visible {
 
 #oto-top, #pencarian-motor, #hasil-motor { scroll-margin-top: 4.75rem; }
 .st-key-catalog_toolbar {
-  padding: .7rem .9rem .9rem;
-  background: var(--sand);
-  border: 1px solid var(--line);
-  border-radius: 8px;
+  padding-bottom: .4rem;
 }
 .st-key-catalog_toolbar [data-baseweb="input"] {
   background: var(--panel);
@@ -1000,8 +1020,15 @@ a:focus-visible, button:focus-visible {
   .st-key-nav [data-testid="stHorizontalBlock"] {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  .st-key-nav [data-testid="stColumn"]:first-child { grid-column: 1 / -1; }
   .card-title { min-height: 0; }
   .model-preview { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 700px) {
+  .catalog-hero { grid-template-columns: minmax(0, 1fr); }
+  .hero-bike-frame { min-height: 0; aspect-ratio: 16 / 10; }
+  .st-key-catalog_grid > [data-testid="stHorizontalBlock"] { flex-direction: column; }
+  .st-key-catalog_grid > [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] { width: 100%; }
 }
 @media (max-width: 540px) {
   .guide-card { min-height: 0; }

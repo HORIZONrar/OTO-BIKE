@@ -62,7 +62,7 @@ YEAR_BOUNDS = (int(df.year.min()), int(df.year.max()))
 st.session_state.setdefault("view", "Cari motor")
 st.session_state.setdefault("saved", [])
 st.session_state.setdefault("page", 0)
-st.session_state.setdefault("show_banner", True)
+st.session_state.setdefault("brand_filter_revision", 0)
 
 
 def navigate(view):
@@ -99,7 +99,6 @@ def toggle_save(bike_id):
 
 def on_filter_change():
     st.session_state.page = 0
-    st.session_state.show_banner = False
 
 
 def submit_search():
@@ -109,7 +108,6 @@ def submit_search():
 
 def change_page(page):
     st.session_state.page = page
-    st.session_state.show_banner = False
     request_scroll("hasil-motor")
 
 
@@ -117,20 +115,14 @@ def jump_to_page(widget_key):
     change_page(st.session_state[widget_key] - 1)
 
 
-def set_banner(visible):
-    st.session_state.show_banner = visible
-    request_scroll("oto-top" if visible else "hasil-motor")
-
-
 def set_preset(state_key, value):
     st.session_state[state_key] = value
-    st.session_state.page = 0
-    st.session_state.show_banner = False
+    on_filter_change()
 
 
 def search_featured_model(model_name):
     st.session_state.query = model_name
-    st.session_state.brand_filter = []
+    st.session_state.brand_filter_revision += 1
     st.session_state.budget_text = "Semua"
     st.session_state.years_filter = YEAR_BOUNDS
     st.session_state.km_text = "Semua"
@@ -142,7 +134,8 @@ def search_featured_model(model_name):
 
 def reset_filters():
     st.session_state.query = ""
-    st.session_state.brand_filter = []
+    # Remount the multiselect so the browser drops any earlier selection.
+    st.session_state.brand_filter_revision += 1
     st.session_state.budget_text = money(DEFAULT_BUDGET_RP, 1)
     st.session_state.years_filter = YEAR_BOUNDS
     st.session_state.km_text = "Semua"
@@ -169,8 +162,7 @@ def format_filter_text():
         km = parse_number(raw_km)
         if km is not None and km >= 0:
             st.session_state.km_text = f"{km:,}".replace(",", ".")
-    st.session_state.page = 0
-    st.session_state.show_banner = False
+    on_filter_change()
 
 
 def parse_optional_limit(text, parser, allow_zero=False):
@@ -201,26 +193,18 @@ def preset_buttons(caption, presets, active_val, valid, key_prefix, state_key, p
 def render_nav():
     st.markdown('<div id="oto-top"></div>', unsafe_allow_html=True)
     logo_b64 = photo_base64("oto-bike-logo")
-    st.markdown(
-        f"""
-        <div class="top-utility">
-          <div class="util-brand">
-            <div class="util-logo-box">
-              <img src="data:image/jpeg;base64,{logo_b64}" alt="Oto-Bike">
-            </div>
-            <div class="util-wordmark">
-              <strong>OTO-BIKE</strong>
-              <span>Katalog motor bekas</span>
-            </div>
-          </div>
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
-
     saved_count = len(st.session_state.saved)
     with st.container(key="nav"):
-        n1, n2, n3, n4 = st.columns(4, gap="small", vertical_alignment="center")
+        brand, n1, n2, n3, n4 = st.columns(5, gap="small", vertical_alignment="center")
+        brand.markdown(
+            f"""
+            <div class="util-brand top-utility">
+              <div class="util-logo-box"><img src="data:image/jpeg;base64,{logo_b64}" alt=""></div>
+              <div class="util-wordmark"><strong>OTO-BIKE</strong><span>Katalog motor bekas</span></div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
         nav_items = [
             (n1, "Cari motor", "Cari motor"),
             (n2, "Jual motor", "Jual motor"),
@@ -299,56 +283,34 @@ def pick_featured_bikes():
 
 
 def render_banner_sections():
-    hero_img = photo_base64("klasik")
-    top_count = f"{len(df):,}".replace(",", ".")
-
-    hero_l, hero_r = st.columns([1.15, 1], vertical_alignment="center", gap="large")
-    with hero_l:
-        st.markdown(
-            f"""
-            <div class="hero-copy-box">
-              <h1 class="hero-title">Temukan motor bekas yang pas</h1>
-              <p class="hero-desc">
-                Pilih sesuai bujet, lalu bandingkan tahun dan jarak tempuh sebelum melihat unitnya.
-              </p>
-              <div class="hero-metrics">
-                <span>{top_count} unit terdata</span>
-                <span>{df.brand.nunique()} merek</span>
-              </div>
+    hero_photo, _ = model_photo("Royal Enfield Thunderbird 350")
+    total_units = f"{len(df):,}".replace(",", ".")
+    st.markdown(
+        f"""
+        <section class="catalog-hero">
+          <div class="hero-copy-box">
+            <h1 class="hero-title">Ke kampus setiap hari.<br>Pilih motor yang pas.</h1>
+            <p class="hero-desc">Pilih sesuai bujet, lalu bandingkan tahun dan jarak tempuh sebelum melihat unitnya.</p>
+            <div class="hero-metrics">
+              <span>{total_units} unit terdata</span>
+              <span>{df.brand.nunique()} merek</span>
+              <span>{money(df.selling_price.min(), RATE)} – {money(df.selling_price.max(), RATE)}</span>
             </div>
-            """,
-            unsafe_allow_html=True,
-        )
-        with st.container(key="hero_cta_row"):
-            c1, c2 = st.columns([1.15, 1], gap="small")
-            c1.button(
-                "Lihat katalog",
-                key="hero_cta_catalog",
-                type="primary",
-                on_click=set_banner,
-                args=(False,),
-                width="stretch",
-            )
-            c2.button(
-                "Taksir harga jual",
-                key="hero_cta_sell",
-                on_click=navigate,
-                args=("Jual motor",),
-                width="stretch",
-            )
-
-    with hero_r:
-        st.markdown(
-            f"""
-            <figure class="hero-stage">
-              <div class="hero-bike-frame">
-                <img src="data:image/jpeg;base64,{hero_img}" alt="Ilustrasi motor klasik hijau">
-              </div>
-              <figcaption class="hero-credit">Ilustrasi motor klasik</figcaption>
-            </figure>
-            """,
-            unsafe_allow_html=True,
-        )
+            <a class="hero-cta" href="#pencarian-motor">Jelajahi katalog ↓</a>
+          </div>
+          <figure class="hero-stage">
+            <div class="hero-bike-frame">
+              <img src="data:image/jpeg;base64,{photo_base64(hero_photo['asset'])}" alt="{escape(hero_photo['model'])}">
+            </div>
+            <figcaption class="hero-credit">
+              Foto <a href="{escape(hero_photo['source'])}">{escape(hero_photo['author'])}</a> ·
+              <a href="{escape(hero_photo['license_url'])}">{escape(hero_photo['license'])}</a>
+            </figcaption>
+          </figure>
+        </section>
+        """,
+        unsafe_allow_html=True,
+    )
 
 
 def render_featured():
@@ -518,7 +480,6 @@ def render_pagination(page, pages, position):
 def show_catalog():
     for key, val in (
         ("query", ""),
-        ("brand_filter", []),
         ("budget_text", money(DEFAULT_BUDGET_RP, 1)),
         ("years_filter", YEAR_BOUNDS),
         ("km_text", "Semua"),
@@ -530,31 +491,26 @@ def show_catalog():
     ):
         st.session_state.setdefault(key, val)
 
-    if st.session_state.show_banner:
-        render_banner_sections()
+    render_banner_sections()
+    st.markdown('<div id="pencarian-motor"><h2>Temukan motor bekas yang pas</h2></div>', unsafe_allow_html=True)
+    catalog = st.container(key="catalog_grid")
+    rail, results = catalog.columns([1, 3.1], gap="medium")
 
-    st.markdown('<div id="pencarian-motor"></div>', unsafe_allow_html=True)
-    with st.container(key="catalog_toolbar"):
-        search_col, filter_col = st.columns([4, 1], vertical_alignment="bottom", gap="small")
-        query = search_col.text_input(
-            "Cari model atau merek",
-            key="query",
-            placeholder="Contoh Honda Dio atau Aprilia",
-            on_change=submit_search,
-        )
-        filters = filter_col.popover("Filter motor", width="stretch")
-
-    with filters, st.container(key="catalog_filters"):
+    with rail, st.container(key="catalog_filters"):
+        st.markdown("### Filter kriteria")
         selected_brands = st.multiselect(
             "Merek",
             sorted(df.brand.unique()),
-            key="brand_filter",
+            key=f"brand_filter_{st.session_state.brand_filter_revision}",
             placeholder="Semua merek",
             on_change=on_filter_change,
         )
 
         cur_budget, budget_ok = parse_optional_limit(st.session_state.budget_text, parse_rupiah)
         preset_buttons("Bujet maksimum", BUDGET_PRESETS, cur_budget, budget_ok, "bp", "budget_text", parse_rupiah)
+        filters = st.popover("Filter lainnya", width="stretch")
+
+    with filters:
         budget_text = st.text_input(
             "Bujet maksimum (Rp)",
             help="Contoh Rp12.500.000, 12jt, atau Semua.",
@@ -613,8 +569,15 @@ def show_catalog():
 
         st.button("Atur ulang semua filter", on_click=reset_filters, width="stretch")
 
-    with st.container(key="catalog_results"):
-        sort_col, size_col = st.columns([2, 1], gap="small")
+    with results, st.container(key="catalog_results"):
+        toolbar = st.container(key="catalog_toolbar")
+        search_col, sort_col, size_col = toolbar.columns([1.8, 1.2, .75], gap="small")
+        query = search_col.text_input(
+            "Cari model atau merek",
+            key="query",
+            placeholder="Contoh Honda Dio atau Aprilia",
+            on_change=submit_search,
+        )
         order = sort_col.selectbox(
             "Urutkan hasil",
             ["Tahun terbaru", "Harga terendah", "Jarak terendah", "Sesuai prioritas saya"],
@@ -751,11 +714,8 @@ def show_catalog():
 
         st.markdown('<a class="back-to-search" href="#pencarian-motor">↑ Kembali ke pencarian</a>', unsafe_allow_html=True)
 
-    if st.session_state.show_banner:
-        render_featured()
-        render_bottom_sections()
-    else:
-        st.button("Lihat kembali beranda", on_click=set_banner, args=(True,))
+    render_featured()
+    render_bottom_sections()
 
 
 def show_saved():
