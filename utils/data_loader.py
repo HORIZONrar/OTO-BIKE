@@ -11,6 +11,44 @@ OWNER_LABELS = {
     "4th owner & above": "Pemilik keempat atau lebih",
 }
 SELLER_LABELS = {"Individual": "Perorangan", "Dealer": "Dealer"}
+CATEGORY_ORDER = [
+    "Semua kategori",
+    "Skuter & Matic",
+    "Sport & Naked",
+    "Klasik & Cruiser",
+    "Komuter Harian",
+]
+
+_SCOOTER_KEYS = (
+    "activa", "aprilia", "aviator", "dio", "duet", "fascino", "flyte", "grazia",
+    "gusto", "jupiter", "jupyter", "kristal", "let''s", "lets", "maestro",
+    "navi", "pleasure", "ray", "rodeo", "scooty", "spectra", "streak", "bajaj super",
+    "swish", "vespa", "wego", "yo style", "access", "alpha", "cygnus",
+)
+_CLASSIC_KEYS = (
+    "royal enfield", "jawa", "harley", "avenger", "renegade", "intruder",
+    "v12", "v15", "rx135", "rxg", "yamaha rx", "machismo", "bullet",
+    "classic", "thunderbird", "thunder ", "electra",
+)
+_SPORT_KEYS = (
+    "pulsar", "dominar", "apache", "cbr", "hornet", "x-blade", "trigger",
+    "unicorn", "stunner", "karizma", "xtreme", "extreme", "hunk", "xpulse", "cbz",
+    "ninja", "duke", "rc ", "rc200", "rc390", "hyosung", "benelli",
+    "g310gs", "gixxer", "gsx", "mojo", "fazer", "fz", "r15", "r3",
+    "himalayan", "continental gt", "interceptor",
+)
+
+
+def classify_category(name):
+    """Kelompokkan model motor ke kategori utama berdasarkan nama unit."""
+    text = " ".join(str(name).casefold().split())
+    if any(k in text for k in _SCOOTER_KEYS):
+        return "Skuter & Matic"
+    if any(k in text for k in _SPORT_KEYS):
+        return "Sport & Naked"
+    if any(k in text for k in _CLASSIC_KEYS):
+        return "Klasik & Cruiser"
+    return "Komuter Harian"
 
 
 def load_data(path=None):
@@ -29,6 +67,7 @@ def load_data(path=None):
     data.loc[data.name.str.startswith("Royal Enfield", na=False), "brand"] = "Royal Enfield"
     data.loc[data.name.str.startswith("Hero Honda", na=False), "brand"] = "Hero Honda"
     data["owner_label"] = data.owner.map(OWNER_LABELS).fillna("Tidak tersedia")
+    data["category"] = data.name.map(classify_category)
     return data.reset_index(drop=True)
 
 
@@ -71,7 +110,9 @@ def comparable_bikes(data, name, year, km):
             .sort_values(["year_gap", "km_gap"], kind="stable").head(3))
 
 
-def filter_data(data, brand, budget, years, km, owner, query="", showroom=None, seller="Semua penjual"):
+def filter_data(
+    data, brand, budget, years, km, owner, query="", showroom=None, seller="Semua penjual", category="Semua kategori"
+):
     mask = data.year.between(*years)
     if budget is not None:
         mask &= data.selling_price <= budget
@@ -79,6 +120,8 @@ def filter_data(data, brand, budget, years, km, owner, query="", showroom=None, 
         mask &= data.km_driven <= km
     if showroom is not None:
         mask &= data.ex_showroom_price.le(showroom)
+    if category and category != "Semua kategori" and "category" in data.columns:
+        mask &= data.category.eq(category)
     if isinstance(brand, (list, tuple, set)):
         if brand and "Semua merek" not in brand:
             mask &= data.brand.isin(brand)
@@ -90,7 +133,13 @@ def filter_data(data, brand, budget, years, km, owner, query="", showroom=None, 
         mask &= data.seller_type.eq("Individual")
     elif seller == "Dealer":
         mask &= data.seller_type.eq("Dealer")
+    cat_series = data["category"] if "category" in data.columns else pd.Series("", index=data.index)
+    year_series = data["year"].astype("Int64").astype(str)
     for word in query.strip().split():
-        mask &= (data.name.str.contains(word, case=False, regex=False, na=False)
-                 | data.brand.str.contains(word, case=False, regex=False, na=False))
+        mask &= (
+            data.name.str.contains(word, case=False, regex=False, na=False)
+            | data.brand.str.contains(word, case=False, regex=False, na=False)
+            | cat_series.str.contains(word, case=False, regex=False, na=False)
+            | year_series.str.contains(word, case=False, regex=False, na=False)
+        )
     return data.loc[mask].copy()

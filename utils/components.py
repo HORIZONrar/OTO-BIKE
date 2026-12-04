@@ -16,6 +16,19 @@ PHOTO_LABELS = {
 }
 
 
+def compact_rupiah(value, rate=None):
+    if pd.isna(value):
+        return "—"
+    rp = float(value) * (rate if rate is not None else 1)
+    if rp >= 1_000_000:
+        jt = rp / 1_000_000
+        text = f"{jt:.1f}".rstrip("0").rstrip(".").replace(".", ",")
+        return f"Rp{text} jt"
+    if rp >= 1_000:
+        return f"Rp{round(rp / 1_000)} rb"
+    return f"Rp{round(rp)}"
+
+
 @lru_cache(maxsize=1)
 def photo_catalog():
     return json.loads((ASSETS / "foto_motor.json").read_text(encoding="utf-8"))
@@ -36,8 +49,36 @@ def photo_base64(asset_name):
     return base64.b64encode(asset.read_bytes()).decode("ascii")
 
 
+def featured_stage_html(row, rate, seal_top, seal_sub):
+    photo, label = model_photo(row["name"])
+    if photo:
+        image = photo_base64(photo["asset"])
+        alt = escape(photo["model"])
+        img_tag = f'<img src="data:image/jpeg;base64,{image}" alt="{alt}">'
+    else:
+        img_tag = f'<span style="color:#5B6C5B;font-size:.85rem;">{escape(label)}</span>'
+
+    return (
+        '<div class="feat-stage">'
+        '<div class="feat-stage-bar">'
+        f'<span class="feat-badge-year">{escape(seal_sub)}</span>'
+        f'<span class="feat-badge-price">{escape(seal_top)}</span>'
+        '</div>'
+        f'<div class="feat-photo-box">{img_tag}</div>'
+        '</div>'
+    )
+
+
 def card_html(row, rate, budget=None, rank=None, saw_score=None):
     photo, label = model_photo(row["name"])
+    saving_pct = None
+    if pd.notna(row.ex_showroom_price) and row.ex_showroom_price > row.selling_price:
+        pct = round((1 - row.selling_price / row.ex_showroom_price) * 100)
+        if pct >= 5:
+            saving_pct = pct
+
+    cat_label = row.category if "category" in row and pd.notna(row.category) else "Unit Motor"
+
     if photo:
         image = photo_base64(photo["asset"])
         alt = escape(photo["model"])
@@ -51,7 +92,7 @@ def card_html(row, rate, budget=None, rank=None, saw_score=None):
             )
         media = (
             f'<div class="studio">'
-            f'<img src="data:image/jpeg;base64,{image}" alt="{alt}">'
+            f'<div class="motor-frame"><img src="data:image/jpeg;base64,{image}" alt="{alt}"></div>'
             f'<div class="photo-caption"><span>{label}</span>{ref_badge}</div></div>'
         )
     else:
@@ -68,10 +109,8 @@ def card_html(row, rate, budget=None, rank=None, saw_score=None):
     details = "".join(f'<div class="spec"><dt>{k}</dt><dd>{escape(v)}</dd></div>' for k, v in specs)
 
     saving_parts = []
-    if pd.notna(row.ex_showroom_price) and row.ex_showroom_price > row.selling_price:
-        pct = round((1 - row.selling_price / row.ex_showroom_price) * 100)
-        if pct >= 5:
-            saving_parts.append(f'<span class="saving-pill">Hemat {pct}%</span>')
+    if saving_pct is not None:
+        saving_parts.append(f'<span class="saving-pill">{saving_pct}% di bawah harga baru</span>')
     if budget is not None:
         gap = max(0, budget - row.selling_price)
         gap_txt = "Tepat pada batas bujet" if gap < 0.005 else f"{money(gap, rate)} di bawah bujet"
@@ -90,6 +129,7 @@ def card_html(row, rate, budget=None, rank=None, saw_score=None):
 <div class="card-body">
   <div class="card-meta"><span class="tag">{escape(row.brand)}</span>{rank_html}</div>
   <div class="card-title">{escape(row['name'])}</div>
+  <div class="card-category">{escape(cat_label)}</div>
   <div class="price-row">
     <small>Harga jual tercatat</small>
     <div class="price">{money(row.selling_price, rate)}</div>
@@ -211,7 +251,7 @@ BUYING_STEPS = [
     (
         "05",
         "Transaksi aman & lengkap",
-        "Bertemu di tempat ramai, hindari DP sebelum cek unit langsung, dan buat kwitansi bermaterai.",
+        "Bertemu langsung di tempat aman, hindari DP sebelum cek unit langsung, dan buat kwitansi bermaterai.",
         ["Minta kunci utama, kunci cadangan, dan buku servis jika tersedia", "Segera proses balik nama agar urusan pajak berikutnya lancar"],
     ),
     (
